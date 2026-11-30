@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arr-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" fill="#0f1117"/>
+  <text x="560" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#f8fafc">ADS122S14 主采集链：硬件信号流 &amp; N32G455 五层驱动架构</text>
+  <text x="560" y="48" text-anchor="middle" font-size="11" fill="#94a3b8">冗余 IO 电压 AI 主/备板 ｜ SPI2 Mode 1 (4.5 MHz) ｜ 单次转换 + 5ms 非阻塞状态机</text>
+
+  <!-- 上半部：硬件信号链 -->
+  <rect x="20" y="64" width="1080" height="168" rx="8" fill="#161b2e" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="38" y="86" font-size="13" font-weight="bold" fill="#93c5fd">一、硬件模拟信号链 → ADS122S14 内部结构（单 ADC 核 8 路分时复用）</text>
+
+  <rect x="38" y="102" width="136" height="106" rx="6" fill="#1e293b" stroke="#60a5fa"/>
+  <text x="106" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#e2e8f0">现场 8 路输入</text>
+  <text x="106" y="146" text-anchor="middle" font-size="11" fill="#93c5fd">0 ~ 24V 差分电压</text>
+  <text x="106" y="168" text-anchor="middle" font-size="10" fill="#94a3b8">CH0 ~ CH7</text>
+  <text x="106" y="190" text-anchor="middle" font-size="10" fill="#fca5a5">不可直连 3.3V ADC</text>
+
+  <line x1="174" y1="155" x2="206" y2="155" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <rect x="210" y="102" width="152" height="106" rx="6" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="286" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#fde68a">模拟前端调理</text>
+  <text x="286" y="146" text-anchor="middle" font-size="11" fill="#fbbf24">差分→单端 + 分压</text>
+  <text x="286" y="168" text-anchor="middle" font-size="10" fill="#e2e8f0">0~24V → 0~2.5V</text>
+  <text x="286" y="190" text-anchor="middle" font-size="10" fill="#94a3b8">暂定 ÷9.6 (待原理图)</text>
+
+  <line x1="362" y1="155" x2="394" y2="155" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr-y)"/>
+
+  <!-- ADS122S14 芯片外框 -->
+  <rect x="398" y="96" width="510" height="122" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="412" y="114" font-size="11" font-weight="bold" fill="#86efac">TI ADS122S14 (WQFN-16, AVDD/DVDD=3.3V)</text>
+
+  <rect x="412" y="124" width="104" height="80" rx="5" fill="#172554" stroke="#3b82f6"/>
+  <text x="464" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">8选1 MUX</text>
+  <text x="464" y="166" text-anchor="middle" font-size="10" fill="#93c5fd">0x07 MUX_CFG</text>
+  <text x="464" y="186" text-anchor="middle" font-size="10" fill="#86efac">AINx - GND</text>
+
+  <line x1="516" y1="164" x2="534" y2="164" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="538" y="124" width="96" height="80" rx="5" fill="#172554" stroke="#3b82f6"/>
+  <text x="586" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">PGA ×1</text>
+  <text x="586" y="166" text-anchor="middle" font-size="10" fill="#93c5fd">0x08=0x01</text>
+  <text x="586" y="186" text-anchor="middle" font-size="10" fill="#fde68a">FSR=±2.5V</text>
+
+  <line x1="634" y1="164" x2="652" y2="164" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="656" y="124" width="128" height="80" rx="5" fill="#052e16" stroke="#22c55e"/>
+  <text x="720" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">24位 ΔΣ 核</text>
+  <text x="720" y="163" text-anchor="middle" font-size="10" fill="#d1fae5">Sinc4+Sinc1</text>
+  <text x="720" y="180" text-anchor="middle" font-size="10" fill="#86efac">内部 2.5V 基准</text>
+  <text x="720" y="196" text-anchor="middle" font-size="9" fill="#a7f3d0">(0x09=0x04)</text>
+
+  <line x1="784" y1="164" x2="802" y2="164" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="806" y="124" width="90" height="80" rx="5" fill="#1e293b" stroke="#60a5fa"/>
+  <text x="851" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">SPI 从机</text>
+  <text x="851" y="166" text-anchor="middle" font-size="10" fill="#e2e8f0">Mode 1</text>
+  <text x="851" y="186" text-anchor="middle" font-size="10" fill="#fbbf24">STATUS_EN=1</text>
+
+  <line x1="908" y1="155" x2="940" y2="155" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <rect x="944" y="102" width="140" height="106" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="1014" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#93c5fd">N32G455 SPI2</text>
+  <text x="1014" y="146" text-anchor="middle" font-size="10" fill="#e2e8f0">PE9  = CS (软控)</text>
+  <text x="1014" y="164" text-anchor="middle" font-size="10" fill="#e2e8f0">PE11 = SCK (4.5M)</text>
+  <text x="1014" y="182" text-anchor="middle" font-size="10" fill="#e2e8f0">PE12 = MISO</text>
+  <text x="1014" y="200" text-anchor="middle" font-size="10" fill="#e2e8f0">PE13 = MOSI</text>
+
+  <!-- 下半部：五层软件架构与两状态机 -->
+  <rect x="20" y="248" width="1080" height="294" rx="8" fill="#161b2e" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="38" y="270" font-size="13" font-weight="bold" fill="#86efac">二、最新固件五层软件架构（驱动与 Table 完全解耦，App 层统一状态机调度）</text>
+
+  <!-- 左栏：分层调用流 -->
+  <rect x="38" y="286" width="490" height="44" rx="5" fill="#1e293b" stroke="#60a5fa"/>
+  <text x="52" y="305" font-size="11" font-weight="bold" fill="#93c5fd">第 1 层｜入口与调度：main.c → App_Run() → AppTask_Run()</text>
+  <text x="52" y="322" font-size="10" fill="#cbd5e1">非抢占协作式调度，每 5 ms 触发一次 App_MainAcquisitionTask()（默认 enabled=0）</text>
+
+  <line x1="283" y1="330" x2="283" y2="344" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="38" y="348" width="490" height="46" rx="5" fill="#172554" stroke="#3b82f6"/>
+  <text x="52" y="367" font-size="11" font-weight="bold" fill="#ffffff">第 2 层｜应用编排：App/app.c :: App_MainAcquisitionTask()</text>
+  <text x="52" y="385" font-size="10" fill="#bfdbfe">维护通道号 0~7、两状态机 (TRIGGER/READ) 及 50ms 超时兜底；读成功后写入 Table</text>
+
+  <line x1="283" y1="394" x2="283" y2="408" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="38" y="412" width="490" height="48" rx="5" fill="#052e16" stroke="#22c55e"/>
+  <text x="52" y="431" font-size="11" font-weight="bold" fill="#86efac">第 3 层｜器件驱动：Driver/ads122s14/ads122s14.c（不直接访问 Table）</text>
+  <text x="52" y="450" font-size="10" fill="#d1fae5">Init(含0x58软复位+清状态) ｜ StartConvert(ch) ｜ ReadResult(&amp;res)（符号扩展+int64换算）</text>
+
+  <line x1="283" y1="460" x2="283" y2="474" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+
+  <rect x="38" y="478" width="490" height="48" rx="5" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="52" y="497" font-size="11" font-weight="bold" fill="#fde68a">第 4 层｜总线 BSP：BSP/spi/spi.c :: SPI2_CS() / SPI2_Transfer()</text>
+  <text x="52" y="516" font-size="10" fill="#cbd5e1">硬件 SPI2 Mode1 4.5MHz 轮询（5B 仅耗 ~9μs），全双工自动清 RX 防 OVR，内置超时</text>
+
+  <!-- 右栏：非阻塞状态机 + Table 终点 -->
+  <rect x="556" y="286" width="526" height="162" rx="6" fill="#0f172a" stroke="#60a5fa"/>
+  <text x="572" y="308" font-size="12" font-weight="bold" fill="#93c5fd">App_MainAcquisitionTask() 非阻塞两状态机（5ms 周期）</text>
+
+  <rect x="574" y="324" width="212" height="68" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="680" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">ADC_STATE_TRIGGER</text>
+  <text x="680" y="365" text-anchor="middle" font-size="10" fill="#bfdbfe">StartConvert(ch)</text>
+  <text x="680" y="381" text-anchor="middle" font-size="10" fill="#93c5fd">记录 s_main_since_ms</text>
+
+  <line x1="786" y1="348" x2="848" y2="348" stroke="#4ade80" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <text x="817" y="342" text-anchor="middle" font-size="9" fill="#86efac">ADS_OK</text>
+
+  <line x1="848" y1="372" x2="786" y2="372" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-y)"/>
+  <text x="817" y="386" text-anchor="middle" font-size="9" fill="#fde68a">OK/超时/错</text>
+
+  <rect x="852" y="324" width="212" height="68" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="958" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">ADC_STATE_READ</text>
+  <text x="958" y="365" text-anchor="middle" font-size="10" fill="#d1fae5">ReadResult(&amp;res)</text>
+  <text x="958" y="381" text-anchor="middle" font-size="10" fill="#fde68a">STALE(&lt;50ms) 原地再等</text>
+
+  <text x="574" y="416" font-size="10" fill="#86efac">• ADS_OK：Table_UpdateChannel() → ch = (ch + 1) % 8 → 回 TRIGGER</text>
+  <text x="574" y="434" font-size="10" fill="#fbbf24">• STALE ≥ 50ms 超时：放弃本轮、ch = (ch + 1) % 8 → 回 TRIGGER（不卡死）</text>
+
+  <!-- 第5层 Table 快照 -->
+  <rect x="556" y="462" width="526" height="64" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="572" y="484" font-size="12" font-weight="bold" fill="#d8b4fe">第 5 层｜数据快照终点：App/Table.c :: g_ai_snapshot.channel[0..7]</text>
+  <text x="572" y="503" font-size="10" fill="#e9d5ff">写入时用 __disable_irq()/__enable_irq() 保护 raw / voltage_uv / field_mv / tick / valid 原子一致</text>
+  <text x="572" y="519" font-size="10" fill="#c084fc">消费方：App_HealthTask (200ms 喂 TPS3823 看门狗) ｜ 后续 FCE1322 EtherCAT PDO</text>
+</svg>

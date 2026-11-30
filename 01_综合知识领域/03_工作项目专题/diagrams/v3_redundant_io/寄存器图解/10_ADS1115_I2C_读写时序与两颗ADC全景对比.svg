@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1120" height="500" fill="#0f1117"/>
+  <text x="560" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#f8fafc">ADS1115 I²C2 通信帧时序 &amp; 两款 ADC 一眼全景对照表</text>
+  <text x="560" y="48" text-anchor="middle" font-size="11" fill="#94a3b8">7位地址 0x48 → 写字节 0x90 / 读字节 0x91 ｜ BSP/i2c.c 100kHz 标准模式（含 2 字节 POS=NEXT 规范收尾）</text>
+
+  <!-- 上半部：I2C 读写帧 -->
+  <rect x="20" y="64" width="1080" height="176" rx="8" fill="#161b2e" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="38" y="86" font-size="13" font-weight="bold" fill="#5eead4">一、ADS1115 I²C2 两种线上完整字节流（以 ADDR=GND → 7 位地址 0x48 为例）</text>
+
+  <!-- 写 Config 帧 -->
+  <text x="38" y="114" font-size="11" font-weight="bold" fill="#86efac">1. 写 Config 触发单次转换：I2C_WriteReg(I2C2, 0x48, 0x01, {0xC5, 0x83}, 2)</text>
+  <g transform="translate(38,122)">
+    <rect x="0" y="0" width="54" height="30" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <text x="27" y="19" text-anchor="middle" font-size="11" fill="#93c5fd">START</text>
+    <rect x="60" y="0" width="136" height="30" rx="3" fill="#1e293b" stroke="#60a5fa"/>
+    <text x="128" y="19" text-anchor="middle" font-size="11" fill="#ffffff">0x90 (0x48&lt;&lt;1|W)</text>
+    <rect x="202" y="0" width="44" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="224" y="19" text-anchor="middle" font-size="10" fill="#86efac">ACK</text>
+    <rect x="252" y="0" width="128" height="30" rx="3" fill="#172554" stroke="#f59e0b"/>
+    <text x="316" y="19" text-anchor="middle" font-size="11" fill="#fde68a">0x01 (Config指针)</text>
+    <rect x="386" y="0" width="44" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="408" y="19" text-anchor="middle" font-size="10" fill="#86efac">ACK</text>
+    <rect x="436" y="0" width="134" height="30" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="503" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">0xC5 (MSB:OS=1)</text>
+    <rect x="576" y="0" width="44" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="598" y="19" text-anchor="middle" font-size="10" fill="#86efac">ACK</text>
+    <rect x="626" y="0" width="144" height="30" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="698" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">0x83 (LSB:关比较器)</text>
+    <rect x="776" y="0" width="44" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="798" y="19" text-anchor="middle" font-size="10" fill="#86efac">ACK</text>
+    <rect x="826" y="0" width="54" height="30" rx="3" fill="#450a0a" stroke="#ef4444"/>
+    <text x="853" y="19" text-anchor="middle" font-size="11" fill="#fca5a5">STOP</text>
+  </g>
+
+  <!-- 读 Config / Conversion 帧 -->
+  <text x="38" y="176" font-size="11" font-weight="bold" fill="#93c5fd">2. 读 Config(0x01 查 OS) 或 Conversion(0x00 读 16 位结果)：I2C_ReadReg(I2C2, 0x48, reg, buf, 2)</text>
+  <g transform="translate(38,184)">
+    <rect x="0" y="0" width="38" height="30" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <text x="19" y="19" text-anchor="middle" font-size="10" fill="#93c5fd">S</text>
+    <rect x="42" y="0" width="76" height="30" rx="3" fill="#1e293b" stroke="#60a5fa"/>
+    <text x="80" y="19" text-anchor="middle" font-size="10" fill="#ffffff">0x90 (W)</text>
+    <rect x="122" y="0" width="36" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="140" y="19" text-anchor="middle" font-size="9" fill="#86efac">ACK</text>
+    <rect x="162" y="0" width="114" height="30" rx="3" fill="#172554" stroke="#f59e0b"/>
+    <text x="219" y="19" text-anchor="middle" font-size="10" fill="#fde68a">0x01 或 0x00</text>
+    <rect x="280" y="0" width="36" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="298" y="19" text-anchor="middle" font-size="9" fill="#86efac">ACK</text>
+    <rect x="320" y="0" width="44" height="30" rx="3" fill="#312e81" stroke="#a855f7"/>
+    <text x="342" y="19" text-anchor="middle" font-size="10" fill="#d8b4fe">Sr</text>
+    <rect x="368" y="0" width="76" height="30" rx="3" fill="#1e293b" stroke="#60a5fa"/>
+    <text x="406" y="19" text-anchor="middle" font-size="10" fill="#ffffff">0x91 (R)</text>
+    <rect x="448" y="0" width="36" height="30" rx="3" fill="#052e16" stroke="#22c55e"/>
+    <text x="466" y="19" text-anchor="middle" font-size="9" fill="#86efac">ACK</text>
+    <rect x="488" y="0" width="116" height="30" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="546" y="19" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">buf[0] 高字节</text>
+    <rect x="608" y="0" width="46" height="30" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <text x="631" y="19" text-anchor="middle" font-size="9" fill="#93c5fd">M-ACK</text>
+    <rect x="658" y="0" width="116" height="30" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="716" y="19" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">buf[1] 低字节</text>
+    <rect x="778" y="0" width="56" height="30" rx="3" fill="#450a0a" stroke="#ef4444"/>
+    <text x="806" y="19" text-anchor="middle" font-size="9" font-weight="bold" fill="#fca5a5">M-NACK</text>
+    <rect x="838" y="0" width="44" height="30" rx="3" fill="#450a0a" stroke="#ef4444"/>
+    <text x="860" y="19" text-anchor="middle" font-size="10" fill="#fca5a5">STOP</text>
+  </g>
+  <text x="936" y="203" font-size="10" fill="#fde68a">末字节必回 NACK!</text>
+
+  <!-- 下半部：两颗 ADC 全景对比 -->
+  <rect x="20" y="256" width="1080" height="228" rx="8" fill="#161b2e" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="38" y="278" font-size="13" font-weight="bold" fill="#93c5fd">二、两款 ADC 芯片核心机制全景对照（避免联调时张冠李戴）</text>
+
+  <!-- 表头 -->
+  <rect x="38" y="290" width="190" height="28" fill="#1e293b" stroke="#475569"/>
+  <text x="133" y="309" text-anchor="middle" font-size="11" font-weight="bold" fill="#cbd5e1">对比维度</text>
+  <rect x="228" y="290" width="424" height="28" fill="#172554" stroke="#3b82f6"/>
+  <text x="440" y="309" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">ADS122S14（24位 SPI 主采样 ADC）</text>
+  <rect x="652" y="290" width="430" height="28" fill="#042f2e" stroke="#0d9488"/>
+  <text x="867" y="309" text-anchor="middle" font-size="11" font-weight="bold" fill="#5eead4">ADS1115（16位 I²C 诊断 ADC + TMUX1574）</text>
+
+  <!-- 行 1 -->
+  <rect x="38" y="318" width="190" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="133" y="335" text-anchor="middle" font-size="10" fill="#94a3b8">总线与片选/地址</text>
+  <rect x="228" y="318" width="424" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="335" text-anchor="middle" font-size="10" fill="#e2e8f0">SPI2 Mode 1, 4.5MHz, PE9 低有效软件 CS</text>
+  <rect x="652" y="318" width="430" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="867" y="335" text-anchor="middle" font-size="10" fill="#e2e8f0">I2C2 (PB10/PB11), 100kHz, 7位地址 0x48 (暂定)</text>
+
+  <!-- 行 2 (重点防踩坑红框) -->
+  <rect x="38" y="344" width="190" height="28" fill="#450a0a" stroke="#ef4444"/>
+  <text x="133" y="362" text-anchor="middle" font-size="10" font-weight="bold" fill="#fca5a5">⚠ 0x00 地址含义</text>
+  <rect x="228" y="344" width="424" height="28" fill="#2d1515" stroke="#ef4444"/>
+  <text x="440" y="362" text-anchor="middle" font-size="10" font-weight="bold" fill="#fca5a5">DEVICE_ID (低4位=0x0B，不是转换结果！)</text>
+  <rect x="652" y="344" width="430" height="28" fill="#2d1515" stroke="#ef4444"/>
+  <text x="867" y="362" text-anchor="middle" font-size="10" font-weight="bold" fill="#fca5a5">Conversion (16位转换结果，不是设备 ID！)</text>
+
+  <!-- 行 3 -->
+  <rect x="38" y="372" width="190" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="133" y="389" text-anchor="middle" font-size="10" fill="#94a3b8">启动与完成判断</text>
+  <rect x="228" y="372" width="424" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="389" text-anchor="middle" font-size="10" fill="#e2e8f0">写 0x07 切MUX + 写 0x04=0x02 启动；查 ST_MSB.bit0(DRDY)</text>
+  <rect x="652" y="372" width="430" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="867" y="389" text-anchor="middle" font-size="10" fill="#e2e8f0">写 Config(0x01) OS=1 同时切通道+启动；读 Config 查 bit15(OS)</text>
+
+  <!-- 行 4 -->
+  <rect x="38" y="398" width="190" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="133" y="415" text-anchor="middle" font-size="10" fill="#94a3b8">数据宽度与换算</text>
+  <rect x="228" y="398" width="424" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="415" text-anchor="middle" font-size="10" fill="#86efac">24位补码(需符号扩展) ｜ raw × 2500000 / 8388608 (int64)</text>
+  <rect x="652" y="398" width="430" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="867" y="415" text-anchor="middle" font-size="10" fill="#86efac">16位补码(直转 int16_t) ｜ raw × 625 / 10 (62.5μV/LSB)</text>
+
+  <!-- 行 5 -->
+  <rect x="38" y="424" width="190" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="133" y="441" text-anchor="middle" font-size="10" fill="#94a3b8">真实单路/整轮耗时</text>
+  <rect x="228" y="424" width="424" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="441" text-anchor="middle" font-size="10" fill="#fde68a">Mode0首次7.5ms → 5ms周期下单路15ms/8路120ms(Mode1可80ms)</text>
+  <rect x="652" y="424" width="430" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="867" y="441" text-anchor="middle" font-size="10" fill="#fde68a">128SPS≈7.8ms + A/B切组各10ms建立 → 10ms周期下8路约200ms</text>
+
+  <!-- 行 6 -->
+  <rect x="38" y="450" width="190" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="133" y="467" text-anchor="middle" font-size="10" fill="#94a3b8">输入物理红线</text>
+  <rect x="228" y="450" width="424" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="467" text-anchor="middle" font-size="10" fill="#cbd5e1">单端 Gain≤10；输入 0 ~ (AVDD-0.35V)；REFP/N=AIN4/5</text>
+  <rect x="652" y="450" width="430" height="26" fill="#0f172a" stroke="#334155"/>
+  <text x="867" y="467" text-anchor="middle" font-size="10" fill="#cbd5e1">单端仅 0~+32767(不可负压)；无论 PGA 多大严禁超 VDD+0.3V</text>
+</svg>

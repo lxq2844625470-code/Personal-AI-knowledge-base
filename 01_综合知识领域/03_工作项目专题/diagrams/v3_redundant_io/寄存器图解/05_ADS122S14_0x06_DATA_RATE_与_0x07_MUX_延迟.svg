@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <defs>
+    <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="460" fill="#0f1117"/>
+  <rect x="16" y="16" width="1048" height="428" rx="10" fill="#161b2e" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <rect x="34" y="32" width="270" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="169" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">所属芯片：TI ADS122S14 (24位 主ADC)</text>
+  <text x="320" y="50" font-size="15" font-weight="bold" fill="#f8fafc">寄存器 0x06 DATA_RATE_CFG &amp; 0x07 MUX_CFG（切通道滤波器建立延迟）</text>
+  <text x="1044" y="49" text-anchor="end" font-size="11" fill="#94a3b8">手册 P.64-65 &amp; P.26 Table 7-6</text>
+
+  <!-- 左半：0x06 DATA_RATE_CFG -->
+  <text x="36" y="84" font-size="12" font-weight="bold" fill="#93c5fd">① 0x06 DATA_RATE_CFG（复位 0x00，当前代码写 0x02）：</text>
+  <g transform="translate(36,94)">
+    <rect x="0" y="0" width="190" height="58" rx="4" fill="#1e293b" stroke="#475569"/>
+    <text x="95" y="20" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 7:4 DELAY[3:0]</text>
+    <text x="95" y="42" text-anchor="middle" font-size="11" fill="#cbd5e1">0000b (0×tMOD 额外延时)</text>
+
+    <rect x="196" y="0" width="110" height="58" rx="4" fill="#1e293b" stroke="#475569"/>
+    <text x="251" y="20" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 3 GC_EN</text>
+    <text x="251" y="42" text-anchor="middle" font-size="11" fill="#cbd5e1">0 (关全局斩波)</text>
+
+    <rect x="312" y="0" width="180" height="58" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="402" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">Bit 2:0 FLTR_OSR[2:0]</text>
+    <text x="402" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">010b → OSR=128 (250SPS)</text>
+  </g>
+
+  <!-- 右半：0x07 MUX_CFG -->
+  <text x="556" y="84" font-size="12" font-weight="bold" fill="#93c5fd">② 0x07 MUX_CFG（复位 0x01，每次切通道写 (ch&lt;&lt;4)|0x08）：</text>
+  <g transform="translate(556,94)">
+    <rect x="0" y="0" width="238" height="58" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="119" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">Bit 7:4 AINP[3:0] (正输入)</text>
+    <text x="119" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">0000~0111 = AIN0 ~ AIN7</text>
+
+    <rect x="246" y="0" width="238" height="58" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="365" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Bit 3:0 AINN[3:0] (负输入)</text>
+    <text x="365" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">1000b (0x08) = 内部接 GND 单端</text>
+  </g>
+
+  <line x1="36" y1="170" x2="1040" y2="170" stroke="#334155"/>
+
+  <!-- 核心时序对比 -->
+  <text x="36" y="196" font-size="13" font-weight="bold" fill="#fbbf24">③ 为什么“250SPS”在 8 路轮询时不等于 4ms/路？（写 0x07 切通道会清空 Sinc4+Sinc1 滤波器流水线）</text>
+
+  <!-- 时间轴 A：当前 Speed Mode 0 + OSR 128 -->
+  <rect x="36" y="212" width="1004" height="92" rx="6" fill="#111827" stroke="#f59e0b"/>
+  <text x="52" y="234" font-size="11" font-weight="bold" fill="#fde68a">当前组合：Speed Mode 0 (fMOD=32kHz) + OSR=128 (0x06=0x02)  ──►  首次建立 tLATENCY = 240×tMOD = 7.5 ms！</text>
+  <line x1="70" y1="268" x2="990" y2="268" stroke="#64748b" stroke-width="2" marker-end="url(#arr1)"/>
+
+  <circle cx="100" cy="268" r="6" fill="#3b82f6"/>
+  <text x="100" y="254" text-anchor="middle" font-size="10" fill="#93c5fd">T = 0 ms</text>
+  <text x="100" y="290" text-anchor="middle" font-size="10" fill="#cbd5e1">TRIGGER (写0x07+0x04)</text>
+
+  <circle cx="380" cy="268" r="6" fill="#f59e0b"/>
+  <text x="380" y="254" text-anchor="middle" font-size="10" fill="#fbbf24">T = 5 ms (第1次READ)</text>
+  <text x="380" y="290" text-anchor="middle" font-size="10" font-weight="bold" fill="#fbbf24">未满7.5ms → 必返 STALE!</text>
+
+  <line x1="520" y1="246" x2="520" y2="288" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="520" y="243" text-anchor="middle" font-size="10" font-weight="bold" fill="#fca5a5">7.5ms DRDY 才变 1</text>
+
+  <circle cx="660" cy="268" r="6" fill="#22c55e"/>
+  <text x="660" y="254" text-anchor="middle" font-size="10" fill="#86efac">T = 10 ms (第2次READ)</text>
+  <text x="660" y="290" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">读到 OK! 切下一路</text>
+
+  <text x="865" y="272" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde68a">单路3拍=15ms ｜ 8路=120ms</text>
+
+  <!-- 时间轴 B：可选提速组合 Speed Mode 1 + OSR 1024 -->
+  <rect x="36" y="316" width="1004" height="92" rx="6" fill="#052e16" stroke="#22c55e"/>
+  <text x="52" y="338" font-size="11" font-weight="bold" fill="#86efac">可选优化：Speed Mode 1 (0x05=0x05, fMOD=256kHz) + OSR=1024 (0x06=0x05)  ──►  同为 250SPS，但 tLATENCY = 4.47 ms (&lt;5ms)！</text>
+  <line x1="70" y1="372" x2="990" y2="372" stroke="#4ade80" stroke-width="2" marker-end="url(#arr1)"/>
+
+  <circle cx="100" cy="372" r="6" fill="#3b82f6"/>
+  <text x="100" y="358" text-anchor="middle" font-size="10" fill="#93c5fd">T = 0 ms</text>
+  <text x="100" y="394" text-anchor="middle" font-size="10" fill="#d1fae5">TRIGGER 触发</text>
+
+  <line x1="350" y1="350" x2="350" y2="392" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="350" y="347" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">4.47ms 提前就绪!</text>
+
+  <circle cx="395" cy="372" r="6" fill="#22c55e"/>
+  <text x="395" y="358" text-anchor="middle" font-size="10" fill="#86efac">T = 5 ms (第1次READ)</text>
+  <text x="395" y="394" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">一次命中 OK!</text>
+
+  <text x="760" y="376" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">单路2拍=10ms ｜ 8路=80ms（且1024倍过采样噪声更低）</text>
+</svg>

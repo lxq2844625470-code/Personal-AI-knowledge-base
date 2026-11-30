@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1080" height="460" fill="#0f1117"/>
+  <rect x="16" y="16" width="1048" height="428" rx="10" fill="#161b2e" stroke="#ef4444" stroke-width="1.5"/>
+
+  <rect x="34" y="32" width="286" height="26" rx="4" fill="#0d9488"/>
+  <text x="177" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">所属芯片：TI ADS1115 (16位 I2C 诊断ADC)</text>
+  <text x="334" y="50" font-size="15" font-weight="bold" fill="#f8fafc">寄存器 0x01：Config（16位全功能核心配置寄存器）</text>
+  <text x="1044" y="49" text-anchor="end" font-size="11" fill="#94a3b8">复位值：0x8583 ｜ 手册 P.25-26 Table 8-3</text>
+
+  <!-- 上半区：高字节 Bit[15:8] (完全正确) -->
+  <text x="36" y="84" font-size="12" font-weight="bold" fill="#86efac">① 高字节 MSB Bit[15:8]（以触发 AIN0 为例：写入 0xC5 = 1100_0101b ── 代码完全正确 ✅）：</text>
+  <g transform="translate(36,94)">
+    <rect x="0" y="0" width="180" height="68" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="90" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Bit 15 : OS</text>
+    <text x="90" y="40" text-anchor="middle" font-size="11" fill="#ffffff">写 1 = 触发单次转换</text>
+    <text x="90" y="58" text-anchor="middle" font-size="10" fill="#a7f3d0">读 0=忙 / 读 1=转换完成</text>
+
+    <rect x="188" y="0" width="280" height="68" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="328" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Bit 14:12 : MUX[2:0] (输入通道)</text>
+    <text x="328" y="40" text-anchor="middle" font-size="11" fill="#ffffff">100=AIN0  101=AIN1  110=AIN2  111=AIN3</text>
+    <text x="328" y="58" text-anchor="middle" font-size="10" fill="#a7f3d0">(负端内部接 GND；000~011 为差分模式)</text>
+
+    <rect x="476" y="0" width="320" height="68" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="636" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Bit 11:9 : PGA[2:0] (满量程 FSR)</text>
+    <text x="636" y="40" text-anchor="middle" font-size="11" fill="#ffffff">010b = ±2.048V (1 LSB = 62.5 μV)</text>
+    <text x="636" y="58" text-anchor="middle" font-size="10" fill="#fde68a">注意：3.3V供电下引脚严禁超过 3.6V!</text>
+
+    <rect x="804" y="0" width="200" height="68" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="904" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Bit 8 : MODE</text>
+    <text x="904" y="40" text-anchor="middle" font-size="11" fill="#ffffff">1 = 单次转换 (省电)</text>
+    <text x="904" y="58" text-anchor="middle" font-size="10" fill="#a7f3d0">0 = 连续转换</text>
+  </g>
+
+  <line x1="36" y1="178" x2="1040" y2="178" stroke="#334155"/>
+
+  <!-- 下半区：低字节 Bit[7:0] (Bug 所在) -->
+  <text x="36" y="202" font-size="12" font-weight="bold" fill="#fca5a5">② 低字节 LSB Bit[7:0]（ads1115.h:73 错写 0x80，误把比较器打开了 ❌ → 应写 0x83 ✅）：</text>
+
+  <text x="36" y="242" font-size="11" font-weight="bold" fill="#93c5fd">低字节位域</text>
+  <text x="36" y="294" font-size="12" font-weight="bold" fill="#fca5a5">❌ 代码写 0x80</text>
+  <text x="36" y="344" font-size="12" font-weight="bold" fill="#86efac">✅ 手册应 0x83</text>
+
+  <!-- 低字节列 x=176..1040 -->
+  <rect x="176" y="216" width="318" height="46" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="335" y="235" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 7 : Bit 5  DR[2:0] (采样速率)</text>
+  <text x="335" y="253" text-anchor="middle" font-size="10" fill="#e2e8f0">100b = 128 SPS (约 7.8ms/次)</text>
+
+  <rect x="500" y="216" width="106" height="46" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="553" y="235" text-anchor="middle" font-size="10" fill="#94a3b8">Bit 4</text>
+  <text x="553" y="253" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_MODE</text>
+
+  <rect x="612" y="216" width="106" height="46" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="665" y="235" text-anchor="middle" font-size="10" fill="#94a3b8">Bit 3</text>
+  <text x="665" y="253" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_POL</text>
+
+  <rect x="724" y="216" width="106" height="46" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="777" y="235" text-anchor="middle" font-size="10" fill="#94a3b8">Bit 2</text>
+  <text x="777" y="253" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_LAT</text>
+
+  <rect x="836" y="216" width="204" height="46" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+  <text x="938" y="235" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">Bit 1 : Bit 0</text>
+  <text x="938" y="253" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">COMP_QUE[1:0] (比较器开关)</text>
+
+  <!-- ❌ 0x80 -->
+  <rect x="176" y="270" width="318" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="335" y="296" text-anchor="middle" font-size="12" fill="#94a3b8">1     0     0   (128 SPS)</text>
+  <rect x="500" y="270" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="553" y="296" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="612" y="270" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="665" y="296" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="724" y="270" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="777" y="296" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="836" y="270" width="204" height="42" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="938" y="296" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">0  0 → 误开比较器驱动引脚!</text>
+
+  <!-- ✅ 0x83 -->
+  <rect x="176" y="320" width="318" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="335" y="346" text-anchor="middle" font-size="12" fill="#94a3b8">1     0     0   (128 SPS)</text>
+  <rect x="500" y="320" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="553" y="346" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="612" y="320" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="665" y="346" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="724" y="320" width="106" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="777" y="346" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="836" y="320" width="204" height="42" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="938" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">1  1 → 禁用比较器+高阻态</text>
+
+  <rect x="34" y="374" width="1004" height="54" rx="6" fill="#0f172a" stroke="#0d9488"/>
+  <text x="50" y="396" font-size="11" fill="#fde68a">• 为什么芯片复位默认值是 0x8583 而不是 0x8580？因为 TI 官方就是用末尾 3 (二进制 11b) 默认关闭比较器的！</text>
+  <text x="50" y="416" font-size="11" fill="#86efac">• 本板 ALERT/RDY 未进 MCU，8 路诊断靠软件在 Table 中比对，故 ADS1115_CFG_LSB_BASE 必须写 (ADS1115_DR_128SPS | 0x03U) = 0x83U。</text>
+</svg>

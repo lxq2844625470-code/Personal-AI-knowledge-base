@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#334155"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2563eb"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#059669"/></marker>
+<style>
+text{font-family:"Noto Sans CJK SC",sans-serif;fill:#172033}
+.title{font-size:30px;font-weight:700}
+.sub{font-size:15px;fill:#64748b}
+.h{font-size:19px;font-weight:700}
+.t{font-size:15px}
+.s{font-size:13px;fill:#475569}
+.tiny{font-size:11px;fill:#64748b}
+.line{stroke:#334155;stroke-width:2.4;fill:none;marker-end:url(#arr)}
+.blueLine{stroke:#2563eb;stroke-width:2.6;fill:none;marker-end:url(#blue)}
+.greenLine{stroke:#059669;stroke-width:2.6;fill:none;marker-end:url(#green)}
+.dash{stroke:#64748b;stroke-width:2;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1600" height="1080" fill="#f8fafc"/>
+<text x="800.0" y="43" class="title" text-anchor="middle">冗余 IO 系统全景架构</text><text x="800.0" y="78" class="sub" text-anchor="middle">系统级视图：完整保留电源、耦合器、DI/DO/AI/AO、背板、EtherCAT 与 PLC</text>
+<rect x="570" y="105" width="460" height="105" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="800.0" y="135" class="h" text-anchor="middle">PLC / EtherCAT 主站</text>
+<text x="800.0" y="163" class="t" text-anchor="middle">过程数据、状态监视、主备来源选择</text><rect x="70" y="300" width="420" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="280.0" y="330" class="h" text-anchor="middle">主耦合器 A · FCE1100</text>
+<text x="280.0" y="358" class="t" text-anchor="middle">主侧 EtherCAT / 背板通信接入</text>
+<text x="280.0" y="380" class="t" text-anchor="middle">与备耦合器存在 RS485 + 网络口通信</text><rect x="1110" y="300" width="420" height="145" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="1320.0" y="330" class="h" text-anchor="middle">备耦合器 B · FCE1100</text>
+<text x="1320.0" y="358" class="t" text-anchor="middle">备侧 EtherCAT / 背板通信接入</text>
+<text x="1320.0" y="380" class="t" text-anchor="middle">网络口物理层与协议暂不写死</text><path d="M490 300 L650 210" class="blueLine"/><path d="M1110 300 L950 210" class="blueLine"/><text x="800" y="270" class="s" text-anchor="middle">外部 EtherCAT 网络（逻辑关系）</text><rect x="590" y="490" width="420" height="100" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="800.0" y="520" class="h" text-anchor="middle">主备耦合器互联</text>
+<text x="800.0" y="548" class="t" text-anchor="middle">RS485 + 网络口；网络口细节未确认</text><path d="M490 370 L590 520" class="line"/><path d="M1110 370 L1010 520" class="line"/><rect x="55" y="700" width="330" height="190" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="220.0" y="730" class="h" text-anchor="middle">A 路 / 奇数槽</text>
+<text x="220.0" y="758" class="t" text-anchor="middle">槽 03 耦合器 A</text>
+<text x="220.0" y="780" class="t" text-anchor="middle">槽 05 DI 主 · 槽 07 DO 主</text>
+<text x="220.0" y="802" class="t" text-anchor="middle">槽 09 AI 主 · 槽 11 AO/其他</text><rect x="440" y="700" width="330" height="190" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="605.0" y="730" class="h" text-anchor="middle">B 路 / 偶数槽</text>
+<text x="605.0" y="758" class="t" text-anchor="middle">槽 04 耦合器 B</text>
+<text x="605.0" y="780" class="t" text-anchor="middle">槽 06 DI 备 · 槽 08 DO 备</text>
+<text x="605.0" y="802" class="t" text-anchor="middle">槽 10 AI 备 · 槽 12 AO/其他</text><rect x="830" y="700" width="330" height="190" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="995.0" y="730" class="h" text-anchor="middle">主备电源</text>
+<text x="995.0" y="758" class="t" text-anchor="middle">槽 01 主电源 · 槽 02 备电源</text>
+<text x="995.0" y="780" class="t" text-anchor="middle">具体 OR-ing / 隔离 / 供电域待原理图</text><rect x="1220" y="700" width="330" height="190" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1385.0" y="730" class="h" text-anchor="middle">现场层</text>
+<text x="1385.0" y="758" class="t" text-anchor="middle">传感器 / 开关 / 执行器</text>
+<text x="1385.0" y="780" class="t" text-anchor="middle">端子、现场 24V、COM、PE / 地</text><path d="M280 445 L220 700" class="blueLine"/><path d="M1320 445 L605 700" class="blueLine"/><path d="M800 590 L220 700" class="dash"/><path d="M800 590 L605 700" class="dash"/><path d="M1220 795 L1160 795" class="line"/><text x="800" y="655" class="s" text-anchor="middle">E-bus A：奇数槽 · E-bus B：偶数槽（历史设计示例）</text><text x="800" y="965" class="s" text-anchor="middle">PLC 是主备 IO 数据来源最终选择者；输出类模块还必须有输出权限/互锁机制。</text><text x="800" y="1000" class="tiny" text-anchor="middle">槽位与 AO 配置来自历史机架示例，不代表所有当前机架版本固定一致。</text></svg>

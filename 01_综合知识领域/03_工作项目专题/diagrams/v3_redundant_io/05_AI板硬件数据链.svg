@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+  <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#059669"/></marker>
+  <style>
+    text { font-family: "Noto Sans CJK SC"; fill:#172033; }
+    .title { font-size:30px; font-weight:700; }
+    .sub { font-size:15px; fill:#64748b; }
+    .h { font-size:19px; font-weight:700; }
+    .t { font-size:15px; }
+    .s { font-size:13px; fill:#475569; }
+    .tiny { font-size:11px; fill:#64748b; }
+    .box { stroke:#64748b; stroke-width:1.5; rx:14; }
+    .line { stroke:#334155; stroke-width:2.4; fill:none; marker-end:url(#arrow); }
+    .dashed { stroke:#64748b; stroke-width:2; stroke-dasharray:8 6; fill:none; }
+    .blue { stroke:#2563eb; stroke-width:2.5; fill:none; marker-end:url(#blueArrow); }
+    .green { stroke:#059669; stroke-width:2.5; fill:none; marker-end:url(#greenArrow); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1500" height="980" fill="#f8fafc"/>
+<text x="750.0" y="42" class="title" text-anchor="middle">AI 子板硬件与数据链</text>
+<text x="750.0" y="76" class="sub" text-anchor="middle">主采样、诊断、底板管理、ESC 发布与板级监测分层</text>
+<rect x="50" y="170" width="250" height="120" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="175.0" y="200" class="h" text-anchor="middle">现场 8 路输入</text>
+<text x="175.0" y="228" class="t" text-anchor="middle">端子 / 保护 / 滤波 / 模拟调理</text><rect x="380" y="145" width="280" height="165" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="520.0" y="175" class="h" text-anchor="middle">ADS122S14</text>
+<text x="520.0" y="203" class="t" text-anchor="middle">24 位主 ADC</text>
+<text x="520.0" y="225" class="t" text-anchor="middle">8 输入 MUX，分时转换</text>
+<text x="520.0" y="247" class="t" text-anchor="middle">SPI2：PE9 / PE11~PE13</text><rect x="760" y="145" width="280" height="165" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="900.0" y="175" class="h" text-anchor="middle">N32G455VEL7</text>
+<text x="900.0" y="203" class="t" text-anchor="middle">主采样调度 / 工程量换算</text>
+<text x="900.0" y="225" class="t" text-anchor="middle">校准 / 滤波 / 质量状态</text>
+<text x="900.0" y="247" class="t" text-anchor="middle">Table 数据快照</text><rect x="1160" y="145" width="280" height="165" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="1300.0" y="175" class="h" text-anchor="middle">FCE1322 ESC</text>
+<text x="1300.0" y="203" class="t" text-anchor="middle">SPI1 PDI：PA4~PA7</text>
+<text x="1300.0" y="225" class="t" text-anchor="middle">过程数据 / 状态接口</text>
+<text x="1300.0" y="247" class="t" text-anchor="middle">LVDS E-bus 端口</text><path d="M300 230 L380 230" class="line"/><path d="M660 230 L760 230" class="line"/><path d="M1040 230 L1160 230" class="blue"/><rect x="50" y="430" width="250" height="150" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="175.0" y="460" class="h" text-anchor="middle">诊断节点 A/B</text>
+<text x="175.0" y="488" class="t" text-anchor="middle">A 组 4 点 + B 组 4 点</text>
+<text x="175.0" y="510" class="t" text-anchor="middle">物理节点对应关系待逐点核对</text><rect x="380" y="420" width="280" height="165" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="520.0" y="450" class="h" text-anchor="middle">TMUX1574</text>
+<text x="520.0" y="478" class="t" text-anchor="middle">4 组 2:1 模拟开关</text>
+<text x="520.0" y="500" class="t" text-anchor="middle">PE8 = SEL；PB12 = /EN</text>
+<text x="520.0" y="522" class="t" text-anchor="middle">四组同时切 A 或 B</text><rect x="760" y="420" width="280" height="165" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="900.0" y="450" class="h" text-anchor="middle">ADS1115</text>
+<text x="900.0" y="478" class="t" text-anchor="middle">16 位诊断 ADC</text>
+<text x="900.0" y="500" class="t" text-anchor="middle">I²C2：PB10 / PB11</text>
+<text x="900.0" y="522" class="t" text-anchor="middle">内部 MUX 逐点转换</text><path d="M300 505 L380 505" class="line"/><path d="M660 505 L760 505" class="line"/><path d="M900 420 L900 310" class="green"/><text x="900" y="365" class="s" text-anchor="middle">诊断值 / 交叉检查</text><rect x="50" y="710" width="250" height="125" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="175.0" y="740" class="h" text-anchor="middle">底板 EEPROM</text>
+<text x="175.0" y="768" class="t" text-anchor="middle">I²C1：PB8 / PB9</text>
+<text x="175.0" y="790" class="t" text-anchor="middle">AI 参数持久化</text><rect x="380" y="710" width="250" height="125" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="505.0" y="740" class="h" text-anchor="middle">底板 LM75</text>
+<text x="505.0" y="768" class="t" text-anchor="middle">I²C4：PC6 / PC7</text>
+<text x="505.0" y="790" class="t" text-anchor="middle">底板温度监测</text><rect x="710" y="710" width="250" height="125" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="835.0" y="740" class="h" text-anchor="middle">3 × 74HC595</text>
+<text x="835.0" y="768" class="t" text-anchor="middle">PD9 / PD10 / PD11</text>
+<text x="835.0" y="790" class="t" text-anchor="middle">24 路扩展输出，使用 19 路 LED</text><rect x="1040" y="710" width="190" height="125" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="1135.0" y="740" class="h" text-anchor="middle">RS485</text>
+<text x="1135.0" y="768" class="t" text-anchor="middle">USART2：PA1~PA3</text>
+<text x="1135.0" y="790" class="t" text-anchor="middle">AI 主备通信</text><rect x="1280" y="710" width="170" height="125" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1365.0" y="740" class="h" text-anchor="middle">板级监测</text>
+<text x="1365.0" y="768" class="t" text-anchor="middle">PE2：WDI</text>
+<text x="1365.0" y="790" class="t" text-anchor="middle">PE14：PWR_CK</text><path d="M175 710 L175 650 L800 650 L800 585" class="dashed"/><path d="M505 710 L505 650 L860 650 L860 585" class="dashed"/><path d="M835 710 L835 650 L930 650 L930 310" class="dashed"/><path d="M1135 710 L1135 650 L1030 650 L1030 310" class="dashed"/><text x="750" y="920" class="s" text-anchor="middle">主采样链负责业务测量；诊断链负责健康检查；底板 EEPROM/LM75 属于管理接口</text></svg>

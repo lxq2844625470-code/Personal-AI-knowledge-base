@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<defs><style><![CDATA[text{font-family:"Microsoft YaHei",Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:700}.h{font-size:20px;font-weight:700}.t{font-size:16px}.small{font-size:14px}.box{stroke:#334155;stroke-width:2;rx:14}.arrow{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}]]></style><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect width="1500" height="900" fill="#f8fafc"/><text x="60" y="55" class="title">AI 采集、诊断与数据发布流程（设计）</text><text x="60" y="80" class="small">当前已实现主采集 → 单路 Table；诊断调度、完整校准/滤波、双缓冲与协议发布仍属设计。</text>
+<rect x="65" y="105" width="210" height="85" class="box" fill="#dbeafe"/><text x="95" y="140" class="h">选择通道</text><text x="95" y="169" class="t">MUX / TMUX 安全初态</text>
+<rect x="350" y="95" width="230" height="105" class="box" fill="#dcfce7"/><text x="385" y="135" class="h">主 ADC</text><text x="385" y="165" class="t">配置 → 启动转换</text><text x="385" y="189" class="t">等待 READY / 超时</text>
+<rect x="655" y="95" width="230" height="105" class="box" fill="#dcfce7"/><text x="690" y="135" class="h">读回与解析</text><text x="690" y="165" class="t">24 位补码</text><text x="690" y="189" class="t">原始码 + 状态</text>
+<rect x="960" y="95" width="230" height="105" class="box" fill="#ede9fe"/><text x="995" y="135" class="h">工程量处理</text><text x="995" y="165" class="t">增益 / 偏置 / 滤波</text><text x="995" y="189" class="t">越量程 / 有效性</text>
+<rect x="1265" y="95" width="170" height="105" class="box" fill="#ede9fe"/><text x="1290" y="135" class="h">Working</text><text x="1290" y="165" class="t">Table</text><text x="1290" y="189" class="t">写入一通道</text>
+<path d="M275 147 H350" class="arrow"/><path d="M580 147 H655" class="arrow"/><path d="M885 147 H960" class="arrow"/><path d="M1190 147 H1265" class="arrow"/>
+
+<rect x="100" y="285" width="280" height="165" class="box" fill="#ffedd5"/><text x="140" y="320" class="h">TMUX 选择 A</text><text x="140" y="350" class="t">/EN=1：断开</text><text x="140" y="378" class="t">设置 SEL=A</text><text x="140" y="406" class="t">/EN=0：使能</text><text x="140" y="434" class="t">等待建立后启动转换</text>
+<rect x="470" y="285" width="240" height="150" class="box" fill="#ffedd5"/><text x="510" y="320" class="h">ADS1115 A 组</text><text x="510" y="350" class="t">AIN0..AIN3</text><text x="510" y="378" class="t">逐点单次转换</text><text x="510" y="406" class="t">读取 raw / status</text>
+<rect x="800" y="285" width="280" height="165" class="box" fill="#ffedd5"/><text x="840" y="320" class="h">TMUX 选择 B</text><text x="840" y="350" class="t">/EN=1：断开</text><text x="840" y="378" class="t">设置 SEL=B</text><text x="840" y="406" class="t">/EN=0：使能</text><text x="840" y="434" class="t">等待建立后启动转换</text>
+<rect x="1170" y="285" width="240" height="150" class="box" fill="#ffedd5"/><text x="1210" y="320" class="h">ADS1115 B 组</text><text x="1210" y="350" class="t">AIN0..AIN3</text><text x="1210" y="378" class="t">逐点单次转换</text><text x="1210" y="406" class="t">读取 raw / status</text>
+<path d="M380 360 H470" class="arrow"/><path d="M710 360 H800" class="arrow"/><path d="M1080 360 H1170" class="arrow"/>
+<text x="100" y="470" class="small">推荐 TMUX 切换顺序：先断开，再改 SEL，再使能，等待模拟节点建立后才启动 ADS1115 转换。</text>
+
+<rect x="250" y="555" width="270" height="115" class="box" fill="#fef9c3"/><text x="285" y="595" class="h">时间匹配</text><text x="285" y="625" class="t">主值 / 诊断值</text><text x="285" y="650" class="t">按 seq 与 tick 对齐</text>
+<rect x="615" y="555" width="270" height="115" class="box" fill="#fef9c3"/><text x="650" y="595" class="h">诊断判定</text><text x="650" y="625" class="t">容差 + 连续计数</text><text x="650" y="650" class="t">故障 / 恢复 / 过期</text>
+<rect x="980" y="555" width="270" height="115" class="box" fill="#dcfce7"/><text x="1015" y="595" class="h">Snapshot 提交</text><text x="1015" y="625" class="t">双缓冲 + 版本号</text><text x="1015" y="650" class="t">协议层只读快照</text>
+<path d="M1350 200 H1460 V500 H520 V555" class="arrow"/><path d="M1290 435 V525 H885 V555" class="arrow"/><path d="M520 612 H615" class="arrow"/><path d="M885 612 H980" class="arrow"/>
+<rect x="250" y="750" width="1000" height="85" class="box" fill="#fee2e2"/><text x="290" y="785" class="h">故障处理原则</text><text x="290" y="815" class="t">通信错误、超时、越量程、校准无效、主诊断不一致分别记录；单点异常不直接触发主备切换。</text>
+<text x="60" y="875" class="small">当前 TMUX 初始化选 A 且 /EN=0；图中先断开再切换为推荐方案，模拟建立与板级采样仍需实测。</text>
+</svg>

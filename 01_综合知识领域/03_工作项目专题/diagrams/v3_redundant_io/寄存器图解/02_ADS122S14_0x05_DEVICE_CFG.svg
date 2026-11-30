@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1080" height="420" fill="#0f1117"/>
+  <rect x="16" y="16" width="1048" height="388" rx="10" fill="#161b2e" stroke="#ef4444" stroke-width="1.5"/>
+
+  <rect x="34" y="32" width="270" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="169" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">所属芯片：TI ADS122S14 (24位 主ADC)</text>
+  <text x="320" y="50" font-size="15" font-weight="bold" fill="#f8fafc">寄存器 0x05：DEVICE_CFG（工作模式与调制器速度寄存器）</text>
+  <text x="1044" y="49" text-anchor="end" font-size="11" fill="#94a3b8">复位值：0x00 ｜ 手册 P.63 Table 8-8</text>
+
+  <text x="36" y="102" font-size="12" font-weight="bold" fill="#93c5fd">Bit 位号与名称</text>
+  <text x="36" y="152" font-size="11" fill="#cbd5e1">位功能取值说明</text>
+  <text x="36" y="212" font-size="12" font-weight="bold" fill="#fca5a5">❌ 代码写 0x00</text>
+  <text x="36" y="230" font-size="10" fill="#f87171">(ads122s14.c:168)</text>
+  <text x="36" y="274" font-size="12" font-weight="bold" fill="#86efac">✅ 正确写 0x04</text>
+  <text x="36" y="292" font-size="10" fill="#4ade80">(单次转换模式)</text>
+
+  <!-- 表头 -->
+  <rect x="176" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="229" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 7 (R/W)</text>
+  <text x="229" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">PWDN</text>
+
+  <rect x="284" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="337" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 6 (R/W)</text>
+  <text x="337" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">STBY_MODE</text>
+
+  <rect x="392" y="74" width="214" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="499" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 5 : Bit 4 (R/W)</text>
+  <text x="499" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">BOCS[1:0] (断线检测电流源)</text>
+
+  <rect x="608" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="661" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 3 (R/W)</text>
+  <text x="661" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">CLK_SEL</text>
+
+  <rect x="716" y="74" width="106" height="44" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+  <text x="769" y="92" text-anchor="middle" font-size="11" fill="#93c5fd">Bit 2 (R/W)</text>
+  <text x="769" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">CONV_MODE</text>
+
+  <rect x="824" y="74" width="214" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="931" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit 1 : Bit 0 (R/W)</text>
+  <text x="931" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">SPEED_MODE[1:0]</text>
+
+  <!-- 取值说明 -->
+  <rect x="176" y="124" width="106" height="54" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="229" y="145" text-anchor="middle" font-size="10" fill="#94a3b8">0=正常工作</text>
+  <text x="229" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">1=深度掉电</text>
+
+  <rect x="284" y="124" width="106" height="54" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="337" y="145" text-anchor="middle" font-size="10" fill="#94a3b8">0=停转进Idle</text>
+  <text x="337" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">1=进Standby</text>
+
+  <rect x="392" y="124" width="214" height="54" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="499" y="145" text-anchor="middle" font-size="10" fill="#94a3b8">00=关闭  01=0.2μA</text>
+  <text x="499" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">10=1μA   11=10μA</text>
+
+  <rect x="608" y="124" width="106" height="54" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="661" y="145" text-anchor="middle" font-size="10" fill="#94a3b8">0=内部4.096M</text>
+  <text x="661" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">1=外部时钟</text>
+
+  <rect x="716" y="124" width="106" height="54" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="769" y="145" text-anchor="middle" font-size="10" fill="#fca5a5">0 = 连续转换</text>
+  <text x="769" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">1 = 单次转换</text>
+
+  <rect x="824" y="124" width="214" height="54" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="931" y="142" text-anchor="middle" font-size="10" fill="#94a3b8">00=Mode0(32k) 01=Mode1(256k)</text>
+  <text x="931" y="162" text-anchor="middle" font-size="10" fill="#94a3b8">10=Mode2(512k) 11=Mode3(1M)</text>
+
+  <!-- ❌ 代码 0x00 -->
+  <rect x="176" y="188" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="229" y="217" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="284" y="188" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="337" y="217" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="392" y="188" width="214" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="499" y="217" text-anchor="middle" font-size="13" fill="#94a3b8">0          0</text>
+  <rect x="608" y="188" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="661" y="217" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="716" y="188" width="106" height="48" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="769" y="209" text-anchor="middle" font-size="13" font-weight="bold" fill="#fca5a5">0</text>
+  <text x="769" y="227" text-anchor="middle" font-size="10" font-weight="bold" fill="#fca5a5">误配成连续转换!</text>
+  <rect x="824" y="188" width="214" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="931" y="217" text-anchor="middle" font-size="12" fill="#94a3b8">0    0  (Speed Mode 0)</text>
+
+  <!-- ✅ 正确 0x04 -->
+  <rect x="176" y="248" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="229" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="284" y="248" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="337" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="392" y="248" width="214" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="499" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">0          0</text>
+  <rect x="608" y="248" width="106" height="48" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="661" y="277" text-anchor="middle" font-size="13" fill="#94a3b8">0</text>
+  <rect x="716" y="248" width="106" height="48" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="769" y="269" text-anchor="middle" font-size="13" font-weight="bold" fill="#86efac">1</text>
+  <text x="769" y="287" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">真正单次转换</text>
+  <rect x="824" y="248" width="214" height="48" rx="4" fill="#052e16" stroke="#22c55e"/>
+  <text x="931" y="277" text-anchor="middle" font-size="12" fill="#86efac">0    0  (0x04U；或 Mode1 写 0x05U)</text>
+
+  <rect x="34" y="314" width="1004" height="74" rx="6" fill="#0f172a" stroke="#3b82f6"/>
+  <text x="50" y="336" font-size="11" fill="#fde68a">• 错因复盘：代码注释写“CONV_MODE=0(单次)”，把手册 0/1 定义记反了；写 0x00 实际使芯片一旦启动就永不停机连续转换。</text>
+  <text x="50" y="356" font-size="11" fill="#93c5fd">• 为什么裸机 8 路扫描一定要单次转换(CONV_MODE=1)：采完 1 路自动停在 Idle，等待状态机下一次明确切 MUX 并写 START，时序完全受控。</text>
+  <text x="50" y="376" font-size="11" fill="#86efac">• 联动规则（手册 P.44）：运行中改写 0x05~0x0A 任一寄存器都会中止当前转换并重置滤波器。</text>
+</svg>

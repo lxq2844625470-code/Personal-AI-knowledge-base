@@ -1,0 +1,10 @@
+# Obsidian 本机界面状态（切换标签/滚动会高频变化，多电脑同步必冲突）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
+desktop.ini

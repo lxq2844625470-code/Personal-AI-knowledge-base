@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#334155"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#2563eb"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#059669"/></marker>
+<style>
+text{font-family:"Noto Sans CJK SC",sans-serif;fill:#172033}
+.title{font-size:30px;font-weight:700}
+.sub{font-size:15px;fill:#64748b}
+.h{font-size:19px;font-weight:700}
+.t{font-size:15px}
+.s{font-size:13px;fill:#475569}
+.tiny{font-size:11px;fill:#64748b}
+.line{stroke:#334155;stroke-width:2.4;fill:none;marker-end:url(#arr)}
+.blueLine{stroke:#2563eb;stroke-width:2.6;fill:none;marker-end:url(#blue)}
+.greenLine{stroke:#059669;stroke-width:2.6;fill:none;marker-end:url(#green)}
+.dash{stroke:#64748b;stroke-width:2;stroke-dasharray:8 6;fill:none}
+</style></defs>
+<rect width="1500" height="980" fill="#f8fafc"/>
+<text x="750.0" y="43" class="title" text-anchor="middle">PLC 主备 IO 数据来源选择流程</text><text x="750.0" y="78" class="sub" text-anchor="middle">输入型模块关注数据质量；输出型模块还需输出授权与互锁</text>
+<rect x="80" y="130" width="360" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="260.0" y="160" class="h" text-anchor="middle">主 IO 正常</text>
+<text x="260.0" y="188" class="t" text-anchor="middle">主板采集 / 处理 / 发布有效数据</text><rect x="570" y="130" width="360" height="120" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="750.0" y="160" class="h" text-anchor="middle">备 IO 热备</text>
+<text x="750.0" y="188" class="t" text-anchor="middle">备板持续采集 / 维护数据新鲜度</text><rect x="1060" y="130" width="360" height="120" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="1240.0" y="160" class="h" text-anchor="middle">PLC 主站</text>
+<text x="1240.0" y="188" class="t" text-anchor="middle">读取主备状态、质量和通信情况</text><path d="M440 190 L570 190" class="greenLine"/><path d="M930 190 L1060 190" class="blueLine"/><rect x="570" y="360" width="360" height="120" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="750.0" y="390" class="h" text-anchor="middle">主源异常？</text>
+<text x="750.0" y="418" class="t" text-anchor="middle">ADC / MCU / 供电 / ESC / E-bus 等</text><path d="M1240 250 L1240 300 L750 300 L750 360" class="line"/><rect x="80" y="590" width="360" height="130" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="260.0" y="620" class="h" text-anchor="middle">主源有效</text>
+<text x="260.0" y="648" class="t" text-anchor="middle">PLC 继续采用主板数据</text><rect x="570" y="590" width="360" height="130" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="750.0" y="620" class="h" text-anchor="middle">备源有效？</text>
+<text x="750.0" y="648" class="t" text-anchor="middle">数据新鲜、质量有效、链路可达</text><rect x="1060" y="590" width="360" height="130" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1240.0" y="620" class="h" text-anchor="middle">备源也无效</text>
+<text x="1240.0" y="648" class="t" text-anchor="middle">进入系统定义的安全/告警策略</text><path d="M570 420 L260 590" class="greenLine"/><path d="M750 480 L750 590" class="blueLine"/><path d="M930 420 L1240 590" class="line"/><rect x="570" y="810" width="360" height="100" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="750.0" y="840" class="h" text-anchor="middle">PLC 选择备源</text>
+<text x="750.0" y="868" class="t" text-anchor="middle">记录切换原因、时间与来源</text><path d="M750 720 L750 810" class="greenLine"/><text x="390" y="540" class="tiny" text-anchor="middle">主源健康</text><text x="980" y="540" class="tiny" text-anchor="middle">备源不可用</text><text x="750" y="945" class="s" text-anchor="middle">主备切换最终决策者为 PLC；具体功能块、阈值、PDO 方案、切换时间和回切策略尚未冻结。</text></svg>

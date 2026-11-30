@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1080" height="490" fill="#0f1117"/>
+  <rect x="16" y="16" width="1048" height="458" rx="10" fill="#161b2e" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <rect x="34" y="32" width="270" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="169" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">所属芯片：TI ADS122S14 (24位 主ADC)</text>
+  <text x="320" y="50" font-size="15" font-weight="bold" fill="#f8fafc">寄存器 0x0A DIGITAL_CFG &amp; 0x04 CONVERSION_CTRL（状态头与软复位机制）</text>
+  <text x="1044" y="49" text-anchor="end" font-size="11" fill="#94a3b8">手册 P.68 / P.62 / P.42</text>
+
+  <!-- 上半部左：0x0A DIGITAL_CFG 8位图 -->
+  <text x="36" y="82" font-size="12" font-weight="bold" fill="#93c5fd">① 0x0A DIGITAL_CFG（复位 0x00，代码写 0x10 开启 STATUS_EN=1）：</text>
+  <g transform="translate(36,92)">
+    <rect x="0" y="0" width="76" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="38" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B7 SPARE</text>
+    <text x="38" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0</text>
+
+    <rect x="80" y="0" width="84" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="122" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B6 REG_CRC</text>
+    <text x="122" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0 (关)</text>
+
+    <rect x="168" y="0" width="84" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="210" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B5 SPI_CRC</text>
+    <text x="210" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0 (关)</text>
+
+    <rect x="256" y="0" width="110" height="50" rx="3" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+    <text x="311" y="18" text-anchor="middle" font-size="10" font-weight="bold" fill="#93c5fd">B4 STATUS_EN</text>
+    <text x="311" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">1 (加2B车头)</text>
+
+    <rect x="370" y="0" width="84" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="412" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B3 FAULT</text>
+    <text x="412" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0</text>
+
+    <rect x="458" y="0" width="88" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="502" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B2 CONT_RD</text>
+    <text x="502" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0</text>
+
+    <rect x="550" y="0" width="84" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="592" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B1 CODING</text>
+    <text x="592" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0 (补码)</text>
+
+    <rect x="638" y="0" width="90" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="683" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B0 SDO_MD</text>
+    <text x="683" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0 (纯SDO)</text>
+  </g>
+
+  <!-- 上半部右：0x04 CONVERSION_CTRL -->
+  <text x="784" y="82" font-size="12" font-weight="bold" fill="#86efac">② 0x04 CONVERSION_CTRL：</text>
+  <g transform="translate(784,92)">
+    <rect x="0" y="0" width="136" height="50" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="68" y="18" text-anchor="middle" font-size="10" fill="#86efac">B7:B2 RESET[5:0]</text>
+    <text x="68" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">010110b → 0x58</text>
+
+    <rect x="140" y="0" width="58" height="50" rx="3" fill="#172554" stroke="#3b82f6"/>
+    <text x="169" y="18" text-anchor="middle" font-size="10" fill="#93c5fd">B1 START</text>
+    <text x="169" y="38" text-anchor="middle" font-size="11" fill="#e2e8f0">0x02</text>
+
+    <rect x="202" y="0" width="54" height="50" rx="3" fill="#1e293b" stroke="#475569"/>
+    <text x="229" y="18" text-anchor="middle" font-size="10" fill="#94a3b8">B0 STOP</text>
+    <text x="229" y="38" text-anchor="middle" font-size="11" fill="#cbd5e1">0x01</text>
+  </g>
+
+  <!-- 中部核心：SPI 车厢顺延三行对比 -->
+  <line x1="36" y1="162" x2="1040" y2="162" stroke="#334155" stroke-width="1"/>
+  <text x="36" y="186" font-size="13" font-weight="bold" fill="#fbbf24">③ 为什么开启 STATUS_EN=1 后，MCU 热复位 / 在线重烧会导致 ReadReg(DEVICE_ID) 失败？</text>
+
+  <!-- 行 A -->
+  <text x="36" y="224" font-size="11" font-weight="bold" fill="#86efac">情况 A｜刚插电冷启动 (STATUS_EN=0)</text>
+  <text x="36" y="240" font-size="10" fill="#94a3b8">ReadReg 第2帧发 2 字节时钟：</text>
+  <rect x="330" y="206" width="180" height="38" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="420" y="230" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">rx[0] = 0x0B (DEV_ID)</text>
+  <rect x="518" y="206" width="180" height="38" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="608" y="230" text-anchor="middle" font-size="12" fill="#94a3b8">rx[1] = 0x00 (地址回显)</text>
+  <text x="716" y="230" font-size="11" fill="#86efac">✓ 代码 *data = rx[0] 顺利拿到 0x0B，Init 通过</text>
+
+  <!-- 行 B -->
+  <text x="36" y="284" font-size="11" font-weight="bold" fill="#86efac">情况 B｜正常运行采电压 (STATUS_EN=1)</text>
+  <text x="36" y="300" font-size="10" fill="#94a3b8">ReadFrame 发 5 字节时钟：</text>
+  <rect x="330" y="266" width="135" height="38" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="397" y="290" text-anchor="middle" font-size="11" fill="#93c5fd">rx[0] = ST_MSB</text>
+  <rect x="471" y="266" width="135" height="38" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="538" y="290" text-anchor="middle" font-size="11" fill="#93c5fd">rx[1] = ST_LSB</text>
+  <rect x="612" y="266" width="215" height="38" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="719" y="290" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">rx[2..4] = 24位转换电压</text>
+  <text x="840" y="290" font-size="11" fill="#86efac">✓ rx[0] 查 DRDY，rx[2..4] 取电压</text>
+
+  <!-- 行 C -->
+  <text x="36" y="344" font-size="11" font-weight="bold" fill="#fca5a5">情况 C｜MCU 按复位键 / Keil 重烧录</text>
+  <text x="36" y="360" font-size="10" fill="#f87171">ADC 没断电仍保持 STATUS_EN=1！</text>
+  <rect x="330" y="326" width="135" height="38" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="397" y="350" text-anchor="middle" font-size="11" font-weight="bold" fill="#fca5a5">rx[0] = ST_MSB!</text>
+  <rect x="471" y="326" width="135" height="38" rx="4" fill="#450a0a" stroke="#ef4444"/>
+  <text x="538" y="350" text-anchor="middle" font-size="11" fill="#fca5a5">rx[1] = ST_LSB</text>
+  <rect x="612" y="326" width="215" height="38" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="5,3"/>
+  <text x="719" y="350" text-anchor="middle" font-size="11" fill="#fbbf24">rx[2] = 0x0B (只收2B被截断!)</text>
+  <text x="840" y="350" font-size="11" font-weight="bold" fill="#fca5a5">❌ 把状态字当 ID → 报 ADS_ERR_ID!</text>
+
+  <!-- 底部根治方案 -->
+  <rect x="34" y="384" width="1004" height="72" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="50" y="408" font-size="12" font-weight="bold" fill="#86efac">✅ 标准修法：在 ADS122S14_Init() 第一行（读 DEVICE_ID 之前）先发软复位 WriteReg(0x04, 0x58U) + Delay_Ms(1)！</text>
+  <text x="50" y="430" font-size="11" fill="#d1fae5">• 写入 0x58 后，ADS122S14 所有寄存器恢复出厂默认（STATUS_EN 自动清回 0），无论冷开机、按复位键、看门狗重启均 100% 走情况 A。</text>
+  <text x="50" y="448" font-size="11" fill="#a7f3d0">• 若运行期也需回读寄存器校验，可将 ReadReg 在 STATUS_EN=1 时改为收发 5 字节并取 rx[2]。</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5a67d8"/></marker><style>text{font-family:"Microsoft YaHei",sans-serif;fill:#2d3748}.state{fill:#edf2ff;stroke:#5a67d8;stroke-width:3;rx:18}.warn{fill:#fffaf0;stroke:#b7791f;stroke-width:3;rx:18}.line{stroke:#5a67d8;stroke-width:3;fill:none;marker-end:url(#ar)}.t{font-size:26px;font-weight:700}.s{font-size:18px}.w{font-size:16px;fill:#8a5a00}</style></defs>
+<rect width="1400" height="760" fill="#fcfcff"/><text x="55" y="55" class="t">主备切换状态机（设计框架，协议待确认）</text>
+<rect x="70" y="180" width="220" height="110" class="state"/><text x="180" y="225" text-anchor="middle" class="t" font-size="23">INIT</text><text x="180" y="260" text-anchor="middle" class="s">安全初态 / 自检</text>
+<rect x="380" y="130" width="230" height="150" class="state"/><text x="495" y="175" text-anchor="middle" class="t" font-size="23">STANDBY</text><text x="495" y="215" text-anchor="middle" class="s">采集、诊断、等待授权</text><text x="495" y="250" text-anchor="middle" class="s">保持心跳</text>
+<rect x="700" y="130" width="230" height="150" class="state"/><text x="815" y="175" text-anchor="middle" class="t" font-size="23">ACTIVE</text><text x="815" y="215" text-anchor="middle" class="s">发布快照 / PDO</text><text x="815" y="250" text-anchor="middle" class="s">持续健康监测</text>
+<rect x="1020" y="180" width="250" height="110" class="warn"/><text x="1145" y="225" text-anchor="middle" class="t" font-size="23">FAULT_SUSPECT</text><text x="1145" y="260" text-anchor="middle" class="w">连续确认门限待定</text>
+<path d="M290 235 L380 205" class="line"/><path d="M610 205 L700 205" class="line"/><path d="M930 205 L1020 235" class="line"/><text x="335" y="185" class="s">自检通过</text><text x="650" y="185" class="s">获得主权</text><text x="960" y="185" class="s">心跳/数据异常</text>
+<rect x="480" y="470" width="250" height="120" class="warn"/><text x="605" y="515" text-anchor="middle" class="t" font-size="23">TAKEOVER</text><text x="605" y="550" text-anchor="middle" class="w">接管权与防双主待确认</text>
+<rect x="900" y="470" width="250" height="120" class="warn"/><text x="1025" y="515" text-anchor="middle" class="t" font-size="23">RECOVERY</text><text x="1025" y="550" text-anchor="middle" class="w">回切条件与保护待确认</text>
+<path d="M1145 290 C1145 390 730 390 605 470" class="line"/><path d="M730 530 L900 530" class="line"/><path d="M900 470 C840 360 815 310 815 280" class="line"/>
+<text x="90" y="680" class="s">此图表达状态机结构，不代表当前固件已经实现心跳、接管、回切或故障注入测试。</text>
+</svg>

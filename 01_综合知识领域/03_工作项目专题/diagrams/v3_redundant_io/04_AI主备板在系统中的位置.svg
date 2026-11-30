@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+  <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#059669"/></marker>
+  <style>
+    text { font-family: "Noto Sans CJK SC"; fill:#172033; }
+    .title { font-size:30px; font-weight:700; }
+    .sub { font-size:15px; fill:#64748b; }
+    .h { font-size:19px; font-weight:700; }
+    .t { font-size:15px; }
+    .s { font-size:13px; fill:#475569; }
+    .tiny { font-size:11px; fill:#64748b; }
+    .box { stroke:#64748b; stroke-width:1.5; rx:14; }
+    .line { stroke:#334155; stroke-width:2.4; fill:none; marker-end:url(#arrow); }
+    .dashed { stroke:#64748b; stroke-width:2; stroke-dasharray:8 6; fill:none; }
+    .blue { stroke:#2563eb; stroke-width:2.5; fill:none; marker-end:url(#blueArrow); }
+    .green { stroke:#059669; stroke-width:2.5; fill:none; marker-end:url(#greenArrow); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1400" height="900" fill="#f8fafc"/>
+<text x="700.0" y="42" class="title" text-anchor="middle">冗余 IO 系统背景与 AI 主备位置</text>
+<text x="700.0" y="76" class="sub" text-anchor="middle">系统级示意：聚焦 AI 子板接口，不推定耦合器内部端口拓扑</text>
+<rect x="500" y="110" width="400" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="700.0" y="140" class="h" text-anchor="middle">PLC / EtherCAT 主站</text>
+<text x="700.0" y="168" class="t" text-anchor="middle">最终选择主 AI 或备 AI 的有效数据</text><rect x="160" y="300" width="430" height="135" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="375.0" y="330" class="h" text-anchor="middle">主耦合器 A</text>
+<text x="375.0" y="358" class="t" text-anchor="middle">含 1 × FCE1100</text>
+<text x="375.0" y="380" class="t" text-anchor="middle">耦合器间 RS485 已知；网络口路径不展开</text><rect x="810" y="300" width="430" height="135" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="1025.0" y="330" class="h" text-anchor="middle">备耦合器 B</text>
+<text x="1025.0" y="358" class="t" text-anchor="middle">含 1 × FCE1100</text>
+<text x="1025.0" y="380" class="t" text-anchor="middle">耦合器间第二网络路径物理实现未冻结</text><rect x="130" y="610" width="470" height="165" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="365.0" y="640" class="h" text-anchor="middle">AI 主板</text>
+<text x="365.0" y="668" class="t" text-anchor="middle">N32G455 + FCE1322</text>
+<text x="365.0" y="690" class="t" text-anchor="middle">ADS122S14 主采集 / ADS1115 + TMUX 诊断</text>
+<text x="365.0" y="712" class="t" text-anchor="middle">持续采集并发布数据与质量状态</text><rect x="800" y="610" width="470" height="165" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="1035.0" y="640" class="h" text-anchor="middle">AI 备板</text>
+<text x="1035.0" y="668" class="t" text-anchor="middle">N32G455 + FCE1322</text>
+<text x="1035.0" y="690" class="t" text-anchor="middle">ADS122S14 主采集 / ADS1115 + TMUX 诊断</text>
+<text x="1035.0" y="712" class="t" text-anchor="middle">持续采集并发布数据与质量状态</text><path d="M590 300 L650 215" class="blue"/><path d="M810 300 L750 215" class="blue"/><path d="M365 435 L365 610" class="blue"/><path d="M1025 435 L1025 610" class="blue"/><path d="M600 695 C690 555 710 555 800 695" class="green"/><text x="700" y="570" class="s" text-anchor="middle">AI 主备 RS485 交互</text><path d="M600 745 C690 820 710 820 800 745" class="dashed"/><text x="700" y="850" class="s" text-anchor="middle">主备持续采集；PLC 决定最终数据源</text><path d="M380 110 L380 70 L1020 70 L1020 110" class="dashed"/><text x="700" y="95" class="tiny" text-anchor="middle">EtherCAT 系统网络（逻辑关系示意）</text><text x="700" y="485" class="s" text-anchor="middle">E-bus A / B：系统通信路径示意；具体级联与端口映射不在本版冻结</text></svg>

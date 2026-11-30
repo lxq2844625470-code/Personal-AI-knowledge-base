@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1290" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1160" height="1290" fill="#0f1117"/>
+
+  <!-- 标题区 -->
+  <text x="580" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#f3f4f6">ADS122S14 &amp; ADS1115 寄存器 / 标志位与协议帧 Bug 验收图解</text>
+  <text x="580" y="54" text-anchor="middle" font-size="11" fill="#9ca3af">依据：TI ADS1x2S14 (SBASAI9 2025-12) &amp; TI ADS111x (ZHCS311E 2024-12) ｜ 对照工程：N32G455_AI</text>
+
+  <!-- 图例 -->
+  <rect x="240" y="66" width="12" height="12" fill="#22c55e" rx="2"/>
+  <text x="258" y="76" fill="#d1d5db" font-size="11">正确位值 / 正常帧</text>
+  <rect x="395" y="66" width="12" height="12" fill="#ef4444" rx="2"/>
+  <text x="413" y="76" fill="#d1d5db" font-size="11">当前代码错误 / 风险位</text>
+  <rect x="565" y="66" width="12" height="12" fill="#475569" rx="2"/>
+  <text x="583" y="76" fill="#d1d5db" font-size="11">未改动 / 保留位</text>
+  <rect x="705" y="66" width="12" height="12" fill="#f59e0b" rx="2"/>
+  <text x="723" y="76" fill="#d1d5db" font-size="11">时序 / 协议提醒</text>
+  <rect x="840" y="66" width="12" height="12" fill="#3b82f6" rx="2"/>
+  <text x="858" y="76" fill="#d1d5db" font-size="11">芯片引脚约束</text>
+
+  <!-- ================================================================ -->
+  <!-- PANEL 1: Bug 1 - ADS122S14 REFERENCE_CFG (0x09)                 -->
+  <!-- ================================================================ -->
+  <rect x="20" y="90" width="1120" height="225" fill="#161b2e" rx="8" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="40" y="114" font-size="14" font-weight="bold" fill="#fca5a5">Bug 1｜ADS122S14 REFERENCE_CFG (0x09) 移位错位（手册 P.67 Table 8-12）</text>
+  <text x="1120" y="114" text-anchor="end" font-size="11" fill="#9ca3af">位置：Driver/ads122s14/ads122s14.c:177</text>
+
+  <!-- 行标签 -->
+  <text x="40" y="152" font-size="11" fill="#93c5fd" font-weight="bold">寄存器位域</text>
+  <text x="40" y="191" font-size="11" fill="#fca5a5" font-weight="bold">❌ 代码写 0x02</text>
+  <text x="40" y="231" font-size="11" fill="#86efac" font-weight="bold">✅ 手册应 0x04</text>
+
+  <!-- 8 位表头 (x=180..1120, 每格116, 宽112) -->
+  <rect x="180" y="128" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="236" y="143" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 7</text>
+  <text x="236" y="157" text-anchor="middle" font-size="10" fill="#e2e8f0">REF_UV_EN</text>
+
+  <rect x="296" y="128" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="352" y="143" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 6</text>
+  <text x="352" y="157" text-anchor="middle" font-size="10" fill="#64748b">RESERVED</text>
+
+  <rect x="412" y="128" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="468" y="143" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 5</text>
+  <text x="468" y="157" text-anchor="middle" font-size="10" fill="#e2e8f0">REFP_BUF_EN</text>
+
+  <rect x="528" y="128" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="584" y="143" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 4</text>
+  <text x="584" y="157" text-anchor="middle" font-size="10" fill="#e2e8f0">REFN_BUF_EN</text>
+
+  <rect x="644" y="128" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="700" y="143" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 3</text>
+  <text x="700" y="157" text-anchor="middle" font-size="10" fill="#64748b">RESERVED</text>
+
+  <rect x="760" y="128" width="112" height="36" fill="#172554" stroke="#3b82f6" stroke-width="1.5" rx="3"/>
+  <text x="816" y="143" text-anchor="middle" font-size="10" fill="#93c5fd">Bit 2</text>
+  <text x="816" y="157" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">REF_VAL</text>
+
+  <rect x="876" y="128" width="228" height="36" fill="#172554" stroke="#3b82f6" stroke-width="1.5" rx="3"/>
+  <text x="990" y="143" text-anchor="middle" font-size="10" fill="#93c5fd">Bit 1 : Bit 0</text>
+  <text x="990" y="157" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">REF_SEL[1:0] (00=内部 01=外部 10=AVDD)</text>
+
+  <!-- ❌ 代码当前 0x02 行 (0000_0010) -->
+  <rect x="180" y="170" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="236" y="191" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="296" y="170" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="352" y="191" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+  <rect x="412" y="170" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="468" y="191" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="528" y="170" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="584" y="191" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="644" y="170" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="700" y="191" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+  <rect x="760" y="170" width="112" height="34" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="3"/>
+  <text x="816" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">0 (1.25V)</text>
+  <rect x="876" y="170" width="228" height="34" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="3"/>
+  <text x="990" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">1  0  → 误选 AVDD (3.3V)!</text>
+
+  <!-- ✅ 手册正确 0x04 行 (0000_0100) -->
+  <rect x="180" y="210" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="236" y="231" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="296" y="210" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="352" y="231" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+  <rect x="412" y="210" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="468" y="231" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="528" y="210" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="584" y="231" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="644" y="210" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="700" y="231" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+  <rect x="760" y="210" width="112" height="34" fill="#052e16" stroke="#22c55e" stroke-width="1.5" rx="3"/>
+  <text x="816" y="231" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">1 (2.5V)</text>
+  <rect x="876" y="210" width="228" height="34" fill="#052e16" stroke="#22c55e" stroke-width="1.5" rx="3"/>
+  <text x="990" y="231" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">0  0  → 内部高精度基准</text>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="254" width="1064" height="48" fill="#1e293b" rx="4" stroke="#3b82f6" stroke-width="1"/>
+  <text x="54" y="273" font-size="11" fill="#fde68a">结论：0x02 实际把参考源配成了不稳定的 3.3V AVDD，而 RawToUV() 仍按 2.5V 换算，导致所有读数系统性偏低约 24%~32%！</text>
+  <text x="54" y="292" font-size="11" fill="#93c5fd">硬件排除（手册 P.3 Table 4-1）：REFP/REFN 与 AIN4/AIN5 复用，本板 8 路全采物理上无法使用外部基准，内部 2.5V 必写 0x04U。</text>
+
+  <!-- ================================================================ -->
+  <!-- PANEL 2: Bug 2 - ADS122S14 DEVICE_CFG (0x05)                    -->
+  <!-- ================================================================ -->
+  <rect x="20" y="330" width="1120" height="215" fill="#161b2e" rx="8" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="40" y="354" font-size="14" font-weight="bold" fill="#fca5a5">Bug 2｜ADS122S14 DEVICE_CFG (0x05) 单次/连续转换极性写反（手册 P.63 Table 8-8）</text>
+  <text x="1120" y="354" text-anchor="end" font-size="11" fill="#9ca3af">位置：Driver/ads122s14/ads122s14.c:168</text>
+
+  <text x="40" y="392" font-size="11" fill="#93c5fd" font-weight="bold">寄存器位域</text>
+  <text x="40" y="431" font-size="11" fill="#fca5a5" font-weight="bold">❌ 代码写 0x00</text>
+  <text x="40" y="471" font-size="11" fill="#86efac" font-weight="bold">✅ 手册应 0x04</text>
+
+  <rect x="180" y="368" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="236" y="383" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 7</text>
+  <text x="236" y="397" text-anchor="middle" font-size="10" fill="#e2e8f0">PWDN</text>
+
+  <rect x="296" y="368" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="352" y="383" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 6</text>
+  <text x="352" y="397" text-anchor="middle" font-size="10" fill="#e2e8f0">STBY_MODE</text>
+
+  <rect x="412" y="368" width="228" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="526" y="383" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 5 : Bit 4</text>
+  <text x="526" y="397" text-anchor="middle" font-size="10" fill="#e2e8f0">BOCS[1:0] (断线检测电流)</text>
+
+  <rect x="644" y="368" width="112" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="700" y="383" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 3</text>
+  <text x="700" y="397" text-anchor="middle" font-size="10" fill="#e2e8f0">CLK_SEL</text>
+
+  <rect x="760" y="368" width="112" height="36" fill="#172554" stroke="#3b82f6" stroke-width="1.5" rx="3"/>
+  <text x="816" y="383" text-anchor="middle" font-size="10" fill="#93c5fd">Bit 2</text>
+  <text x="816" y="397" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">CONV_MODE</text>
+
+  <rect x="876" y="368" width="228" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="990" y="383" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 1 : Bit 0</text>
+  <text x="990" y="397" text-anchor="middle" font-size="10" fill="#e2e8f0">SPEED_MODE[1:0] (00=32kHz)</text>
+
+  <!-- ❌ 0x00 -->
+  <rect x="180" y="410" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="236" y="431" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="296" y="410" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="352" y="431" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="412" y="410" width="228" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="526" y="431" text-anchor="middle" font-size="12" fill="#94a3b8">0   0</text>
+  <rect x="644" y="410" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="700" y="431" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="760" y="410" width="112" height="34" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="3"/>
+  <text x="816" y="431" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">0 (连续!)</text>
+  <rect x="876" y="410" width="228" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="990" y="431" text-anchor="middle" font-size="12" fill="#94a3b8">0   0  (Mode 0)</text>
+
+  <!-- ✅ 0x04 -->
+  <rect x="180" y="450" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="236" y="471" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="296" y="450" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="352" y="471" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="412" y="450" width="228" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="526" y="471" text-anchor="middle" font-size="12" fill="#94a3b8">0   0</text>
+  <rect x="644" y="450" width="112" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="700" y="471" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="760" y="450" width="112" height="34" fill="#052e16" stroke="#22c55e" stroke-width="1.5" rx="3"/>
+  <text x="816" y="471" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">1 (单次)</text>
+  <rect x="876" y="450" width="228" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="990" y="471" text-anchor="middle" font-size="12" fill="#94a3b8">0   0  (Mode 0)</text>
+
+  <rect x="40" y="494" width="1064" height="36" fill="#1e293b" rx="4" stroke="#475569"/>
+  <text x="54" y="517" font-size="11" fill="#fde68a">结论：手册 CONV_MODE=0b 为连续转换，1b 才是单次转换；写 0x00 会让芯片持续不停采样。如需 5ms 内单次完成可改 Speed Mode 1 + OSR1024 (0x05)。</text>
+
+  <!-- ================================================================ -->
+  <!-- PANEL 3: Bug 3 - ADS1115 Config (0x01) 低字节误开比较器           -->
+  <!-- ================================================================ -->
+  <rect x="20" y="560" width="1120" height="225" fill="#161b2e" rx="8" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="40" y="584" font-size="14" font-weight="bold" fill="#fca5a5">Bug 3｜ADS1115 Config (0x01) 低字节误开启比较器（手册 P.25-26 Table 8-3）</text>
+  <text x="1120" y="584" text-anchor="end" font-size="11" fill="#9ca3af">位置：Driver/ads1115/ads1115.h:73</text>
+
+  <!-- 左侧高字节概览 + 右侧低字节 8 位展开 -->
+  <rect x="40" y="600" width="160" height="120" fill="#052e16" stroke="#22c55e" stroke-width="1.2" rx="6"/>
+  <text x="120" y="622" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">Config 高字节 (正确)</text>
+  <text x="120" y="642" text-anchor="middle" font-size="11" fill="#d1fae5">Bit[15:8] = 0xC5 (AIN0)</text>
+  <text x="120" y="662" text-anchor="middle" font-size="10" fill="#a7f3d0">OS=1 | MUX=100b</text>
+  <text x="120" y="680" text-anchor="middle" font-size="10" fill="#a7f3d0">PGA=010b (±2.048V)</text>
+  <text x="120" y="698" text-anchor="middle" font-size="10" fill="#a7f3d0">MODE=1 (单次省电)</text>
+
+  <text x="218" y="622" font-size="11" fill="#93c5fd" font-weight="bold">低字节 Bit[7:0]</text>
+  <text x="218" y="661" font-size="11" fill="#fca5a5" font-weight="bold">❌ 代码 0x80</text>
+  <text x="218" y="701" font-size="11" fill="#86efac" font-weight="bold">✅ 手册 0x83</text>
+
+  <!-- 8 列放在 x=340..1108 (每格96, 宽92) -->
+  <rect x="340" y="598" width="284" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="482" y="613" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 7 : Bit 5</text>
+  <text x="482" y="627" text-anchor="middle" font-size="10" fill="#e2e8f0">DR[2:0] (100=128SPS)</text>
+
+  <rect x="628" y="598" width="92" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="674" y="613" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 4</text>
+  <text x="674" y="627" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_MODE</text>
+
+  <rect x="724" y="598" width="92" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="770" y="613" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 3</text>
+  <text x="770" y="627" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_POL</text>
+
+  <rect x="820" y="598" width="92" height="36" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="866" y="613" text-anchor="middle" font-size="10" fill="#9ca3af">Bit 2</text>
+  <text x="866" y="627" text-anchor="middle" font-size="10" fill="#e2e8f0">COMP_LAT</text>
+
+  <rect x="916" y="598" width="188" height="36" fill="#172554" stroke="#3b82f6" stroke-width="1.5" rx="3"/>
+  <text x="1010" y="613" text-anchor="middle" font-size="10" fill="#93c5fd">Bit 1 : Bit 0</text>
+  <text x="1010" y="627" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">COMP_QUE[1:0]</text>
+
+  <!-- ❌ 0x80 -->
+  <rect x="340" y="640" width="284" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="482" y="661" text-anchor="middle" font-size="12" fill="#94a3b8">1   0   0  (128SPS)</text>
+  <rect x="628" y="640" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="674" y="661" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="724" y="640" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="770" y="661" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="820" y="640" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="866" y="661" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="916" y="640" width="188" height="34" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="3"/>
+  <text x="1010" y="661" text-anchor="middle" font-size="12" font-weight="bold" fill="#fca5a5">0  0 → 开启比较器!</text>
+
+  <!-- ✅ 0x83 -->
+  <rect x="340" y="680" width="284" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="482" y="701" text-anchor="middle" font-size="12" fill="#94a3b8">1   0   0  (128SPS)</text>
+  <rect x="628" y="680" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="674" y="701" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="724" y="680" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="770" y="701" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="820" y="680" width="92" height="34" fill="#1e293b" stroke="#334155" rx="3"/>
+  <text x="866" y="701" text-anchor="middle" font-size="12" fill="#94a3b8">0</text>
+  <rect x="916" y="680" width="188" height="34" fill="#052e16" stroke="#22c55e" stroke-width="1.5" rx="3"/>
+  <text x="1010" y="701" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">1  1 → 禁用+高阻态</text>
+
+  <rect x="40" y="730" width="1064" height="42" fill="#1e293b" rx="4" stroke="#475569"/>
+  <text x="54" y="756" font-size="11" fill="#fde68a">结论：本板未把 ALERT/RDY 接入 MCU 且需 8 路软件比较，绝不开比较器。芯片默认值 0x8583 末位即 3，ads1115.h 应改为 (ADS1115_DR_128SPS | 0x03U)。</text>
+
+  <!-- ================================================================ -->
+  <!-- PANEL 4: Bug 4 - STATUS_EN=1 对 SPI SDO 字节流的影响 (车厢模型)    -->
+  <!-- ================================================================ -->
+  <rect x="20" y="800" width="1120" height="235" fill="#161b2e" rx="8" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="40" y="824" font-size="14" font-weight="bold" fill="#fbbf24">Bug 4｜ADS122S14 DIGITAL_CFG.STATUS_EN (0x0A.bit4) 与 ReadReg() 字节顺延错位（手册 P.42 &amp; P.62）</text>
+  <text x="1120" y="824" text-anchor="end" font-size="11" fill="#9ca3af">位置：ads122s14.c:38-73 &amp; 138</text>
+
+  <!-- 场景1 -->
+  <text x="40" y="858" font-size="11" font-weight="bold" fill="#86efac">① 冷上电初态 (STATUS_EN=0) 调 ReadReg(0x00) 第2帧：</text>
+  <rect x="420" y="840" width="150" height="28" fill="#052e16" stroke="#22c55e" rx="4"/>
+  <text x="495" y="858" text-anchor="middle" font-size="11" fill="#86efac">rx[0] = ID (0x0B)</text>
+  <rect x="576" y="840" width="150" height="28" fill="#1e293b" stroke="#475569" rx="4"/>
+  <text x="651" y="858" text-anchor="middle" font-size="11" fill="#9ca3af">rx[1] = 0x00 (Addr)</text>
+  <text x="742" y="858" font-size="11" fill="#86efac">✓ *data = rx[0] 刚好拿到 0x0B</text>
+
+  <!-- 场景2 -->
+  <text x="40" y="898" font-size="11" font-weight="bold" fill="#86efac">② Init() 设 STATUS_EN=1 后调 ReadFrame() (5字节)：</text>
+  <rect x="420" y="880" width="125" height="28" fill="#172554" stroke="#3b82f6" rx="4"/>
+  <text x="482" y="898" text-anchor="middle" font-size="11" fill="#93c5fd">rx[0]=ST_MSB</text>
+  <rect x="551" y="880" width="125" height="28" fill="#172554" stroke="#3b82f6" rx="4"/>
+  <text x="613" y="898" text-anchor="middle" font-size="11" fill="#93c5fd">rx[1]=ST_LSB</text>
+  <rect x="682" y="880" width="165" height="28" fill="#052e16" stroke="#22c55e" rx="4"/>
+  <text x="764" y="898" text-anchor="middle" font-size="11" fill="#86efac">rx[2..4] = 24bit 电压</text>
+  <text x="862" y="898" font-size="11" fill="#86efac">✓ 读电压完全对齐</text>
+
+  <!-- 场景3 -->
+  <text x="40" y="938" font-size="11" font-weight="bold" fill="#fca5a5">③ MCU热复位/重烧后(ADC未断电, STATUS_EN仍=1)再调 ReadReg：</text>
+  <rect x="420" y="920" width="125" height="28" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="4"/>
+  <text x="482" y="938" text-anchor="middle" font-size="11" font-weight="bold" fill="#fca5a5">rx[0]=ST_MSB</text>
+  <rect x="551" y="920" width="125" height="28" fill="#450a0a" stroke="#ef4444" rx="4"/>
+  <text x="613" y="938" text-anchor="middle" font-size="11" fill="#fca5a5">rx[1]=ST_LSB</text>
+  <rect x="682" y="920" width="165" height="28" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="4,3" rx="4"/>
+  <text x="764" y="938" text-anchor="middle" font-size="11" fill="#fbbf24">rx[2]=ID (未收!)</text>
+  <text x="862" y="938" font-size="11" fill="#fca5a5">❌ 取 rx[0] 误判 ADS_ERR_ID!</text>
+
+  <!-- 修复框 -->
+  <rect x="40" y="964" width="1064" height="56" fill="#052e16" rx="5" stroke="#22c55e" stroke-width="1"/>
+  <text x="54" y="986" font-size="11" font-weight="bold" fill="#86efac">✅ 根治方案（两步均无副作用）：</text>
+  <text x="54" y="1006" font-size="11" fill="#d1fae5">1) 在 Init() 读 DEVICE_ID 之前，先向 CONVERSION_CTRL (0x04) 写入 0x58 (RESET[5:0]=010110b 软复位) + 延时 1ms，强制清回 STATUS_EN=0；</text>
+
+  <!-- ================================================================ -->
+  <!-- PANEL 5: Bug 5 & 6 - STATUS_MSB 掩码错位 + 切通道建立延迟          -->
+  <!-- ================================================================ -->
+  <rect x="20" y="1050" width="600" height="220" fill="#161b2e" rx="8" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="40" y="1074" font-size="13" font-weight="bold" fill="#fca5a5">Bug 5｜STATUS_MSB (0x02) CRC 掩码错位（手册 P.59）</text>
+
+  <!-- 8 个窄格子放左半 (x=36..604, 每格71, 宽67) -->
+  <rect x="36" y="1090" width="67" height="58" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="69" y="1107" text-anchor="middle" font-size="10" fill="#9ca3af">B7 0x80</text>
+  <text x="69" y="1124" text-anchor="middle" font-size="10" fill="#e2e8f0">RESETn</text>
+  <text x="69" y="1140" text-anchor="middle" font-size="9" fill="#fbbf24">低有效</text>
+
+  <rect x="107" y="1090" width="67" height="58" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="140" y="1107" text-anchor="middle" font-size="10" fill="#9ca3af">B6 0x40</text>
+  <text x="140" y="1124" text-anchor="middle" font-size="10" fill="#e2e8f0">AVDD_UVn</text>
+  <text x="140" y="1140" text-anchor="middle" font-size="9" fill="#fbbf24">低有效</text>
+
+  <rect x="178" y="1090" width="67" height="58" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="211" y="1107" text-anchor="middle" font-size="10" fill="#9ca3af">B5 0x20</text>
+  <text x="211" y="1124" text-anchor="middle" font-size="10" fill="#e2e8f0">REF_UVn</text>
+  <text x="211" y="1140" text-anchor="middle" font-size="9" fill="#fbbf24">低有效</text>
+
+  <rect x="249" y="1090" width="67" height="58" fill="#052e16" stroke="#22c55e" stroke-width="1.5" rx="3"/>
+  <text x="282" y="1107" text-anchor="middle" font-size="10" fill="#86efac">B4 0x10</text>
+  <text x="282" y="1124" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">SPI_CRC</text>
+  <text x="282" y="1140" text-anchor="middle" font-size="9" fill="#86efac">真SPI CRC</text>
+
+  <rect x="320" y="1090" width="67" height="58" fill="#450a0a" stroke="#ef4444" stroke-width="1.5" rx="3"/>
+  <text x="353" y="1107" text-anchor="middle" font-size="10" fill="#fca5a5">B3 0x08</text>
+  <text x="353" y="1124" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">REG_CRC</text>
+  <text x="353" y="1140" text-anchor="middle" font-size="9" fill="#fca5a5">误标SPI!</text>
+
+  <rect x="391" y="1090" width="67" height="58" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="424" y="1107" text-anchor="middle" font-size="10" fill="#9ca3af">B2 0x04</text>
+  <text x="424" y="1124" text-anchor="middle" font-size="10" fill="#e2e8f0">MEM_FLT</text>
+  <text x="424" y="1140" text-anchor="middle" font-size="9" fill="#fbbf24">低有效</text>
+
+  <rect x="462" y="1090" width="67" height="58" fill="#1e293b" stroke="#475569" rx="3"/>
+  <text x="495" y="1107" text-anchor="middle" font-size="10" fill="#9ca3af">B1 0x02</text>
+  <text x="495" y="1124" text-anchor="middle" font-size="10" fill="#e2e8f0">REG_WR</text>
+  <text x="495" y="1140" text-anchor="middle" font-size="9" fill="#fbbf24">低有效</text>
+
+  <rect x="533" y="1090" width="67" height="58" fill="#172554" stroke="#3b82f6" stroke-width="1.5" rx="3"/>
+  <text x="566" y="1107" text-anchor="middle" font-size="10" fill="#93c5fd">B0 0x01</text>
+  <text x="566" y="1124" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">DRDY</text>
+  <text x="566" y="1140" text-anchor="middle" font-size="9" fill="#93c5fd">1=就绪</text>
+
+  <text x="38" y="1172" font-size="11" fill="#fca5a5">• ads122s14.h:46 将 ADS_STATUS_CRC_FAULT 错定义为 0x08U（应为 0x10U）。</text>
+  <text x="38" y="1194" font-size="11" fill="#fde68a">• RESETn(B7) 与 AVDD_UVn(B6) 上电默认 0，须向 0x02 写 1 清除才能正常监控。</text>
+  <text x="38" y="1216" font-size="11" fill="#d1d5db">• 另外 ads122s14.c:122 分母 8388607L 为 2^23-1，24位补码标准为 8388608L。</text>
+
+  <!-- 右半面板: 切通道延迟 + 任务调度对比 -->
+  <rect x="636" y="1050" width="504" height="220" fill="#161b2e" rx="8" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="656" y="1074" font-size="13" font-weight="bold" fill="#fbbf24">问题 6｜切通道首次建立延迟 tLATENCY = 7.5ms（手册 P.26）</text>
+
+  <!-- 时间轴 1: 当前 Speed Mode 0 -->
+  <text x="656" y="1102" font-size="11" fill="#fde68a">当前 Mode0+OSR128 (tLATENCY=7.5ms) → 单路需 15ms (8路 120ms)：</text>
+  <line x1="656" y1="1126" x2="1110" y2="1126" stroke="#64748b" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <circle cx="670" cy="1126" r="5" fill="#3b82f6"/>
+  <text x="670" y="1144" text-anchor="middle" font-size="10" fill="#93c5fd">0ms 触发</text>
+  <circle cx="810" cy="1126" r="5" fill="#f59e0b"/>
+  <text x="810" y="1144" text-anchor="middle" font-size="10" fill="#fbbf24">5ms 读→STALE</text>
+  <line x1="880" y1="1112" x2="880" y2="1136" stroke="#ef4444" stroke-dasharray="3,2"/>
+  <text x="880" y="1109" text-anchor="middle" font-size="9" fill="#fca5a5">7.5ms就绪</text>
+  <circle cx="955" cy="1126" r="5" fill="#22c55e"/>
+  <text x="955" y="1144" text-anchor="middle" font-size="10" fill="#86efac">10ms 读→OK</text>
+
+  <!-- 时间轴 2: 优化建议 Speed Mode 1 -->
+  <text x="656" y="1176" font-size="11" fill="#86efac">可选优化 Mode1+OSR1024 (同250SPS, 4.47ms) → 8路 80ms：</text>
+  <line x1="656" y1="1200" x2="1110" y2="1200" stroke="#64748b" stroke-width="2" marker-end="url(#arr-green)"/>
+  <circle cx="670" cy="1200" r="5" fill="#3b82f6"/>
+  <text x="670" y="1218" text-anchor="middle" font-size="10" fill="#93c5fd">0ms 触发</text>
+  <line x1="795" y1="1186" x2="795" y2="1210" stroke="#22c55e" stroke-dasharray="3,2"/>
+  <text x="795" y="1183" text-anchor="middle" font-size="9" fill="#86efac">4.47ms就绪</text>
+  <circle cx="820" cy="1200" r="5" fill="#22c55e"/>
+  <text x="820" y="1218" text-anchor="middle" font-size="10" fill="#86efac">5ms 读→一次OK</text>
+
+  <text x="656" y="1248" font-size="11" fill="#d1d5db">• 另：app.c 尚缺主采集 READ 超时退出与串口 diag 触发入口。</text>
+</svg>

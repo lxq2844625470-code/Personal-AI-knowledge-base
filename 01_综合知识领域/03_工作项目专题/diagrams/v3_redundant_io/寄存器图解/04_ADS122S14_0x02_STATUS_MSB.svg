@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1080" height="430" fill="#0f1117"/>
+  <rect x="16" y="16" width="1048" height="398" rx="10" fill="#161b2e" stroke="#ef4444" stroke-width="1.5"/>
+
+  <rect x="34" y="32" width="270" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="169" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">所属芯片：TI ADS122S14 (24位 主ADC)</text>
+  <text x="320" y="50" font-size="15" font-weight="bold" fill="#f8fafc">寄存器 0x02：STATUS_MSB（状态与硬件故障高字节寄存器）</text>
+  <text x="1044" y="49" text-anchor="end" font-size="11" fill="#94a3b8">复位值：0x3E (0011_1110b) ｜ 手册 P.59</text>
+
+  <text x="36" y="102" font-size="12" font-weight="bold" fill="#93c5fd">Bit 位与掩码</text>
+  <text x="36" y="154" font-size="11" fill="#cbd5e1">复位初值与极性</text>
+  <text x="36" y="214" font-size="12" font-weight="bold" fill="#fca5a5">❌ ads122s14.h</text>
+  <text x="36" y="232" font-size="10" fill="#f87171">(第43~49行宏)</text>
+  <text x="36" y="276" font-size="12" font-weight="bold" fill="#86efac">✅ 手册正确宏</text>
+
+  <!-- 8 列 (x=176..1038, 每格宽106, 间距2) -->
+  <!-- B7 -->
+  <rect x="176" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="229" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit7 (0x80)</text>
+  <text x="229" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">RESETn</text>
+  <!-- B6 -->
+  <rect x="284" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="337" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit6 (0x40)</text>
+  <text x="337" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">AVDD_UVn</text>
+  <!-- B5 -->
+  <rect x="392" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="445" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit5 (0x20)</text>
+  <text x="445" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">REF_UVn</text>
+  <!-- B4 (重点) -->
+  <rect x="500" y="74" width="106" height="44" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="553" y="92" text-anchor="middle" font-size="11" fill="#86efac">Bit4 (0x10)</text>
+  <text x="553" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">SPI_CRC_FLTn</text>
+  <!-- B3 (重点) -->
+  <rect x="608" y="74" width="106" height="44" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="661" y="92" text-anchor="middle" font-size="11" fill="#fca5a5">Bit3 (0x08)</text>
+  <text x="661" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">REG_CRC_FLTn</text>
+  <!-- B2 -->
+  <rect x="716" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="769" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit2 (0x04)</text>
+  <text x="769" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">MEM_FAULTn</text>
+  <!-- B1 -->
+  <rect x="824" y="74" width="106" height="44" rx="4" fill="#1e293b" stroke="#475569"/>
+  <text x="877" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">Bit1 (0x02)</text>
+  <text x="877" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#e2e8f0">REG_WR_FLTn</text>
+  <!-- B0 -->
+  <rect x="932" y="74" width="106" height="44" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+  <text x="985" y="92" text-anchor="middle" font-size="11" fill="#93c5fd">Bit0 (0x01)</text>
+  <text x="985" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">DRDY</text>
+
+  <!-- 复位初值与极性 -->
+  <rect x="176" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="229" y="145" text-anchor="middle" font-size="10" fill="#fbbf24">复位=0 (刚复位)</text>
+  <text x="229" y="166" text-anchor="middle" font-size="10" fill="#94a3b8">写1清为正常(1)</text>
+
+  <rect x="284" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="337" y="145" text-anchor="middle" font-size="10" fill="#fbbf24">复位=0 (欠压态)</text>
+  <text x="337" y="166" text-anchor="middle" font-size="10" fill="#94a3b8">写1清为正常(1)</text>
+
+  <rect x="392" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="445" y="145" text-anchor="middle" font-size="10" fill="#86efac">复位=1 (正常)</text>
+  <text x="445" y="166" text-anchor="middle" font-size="10" fill="#94a3b8">0=参考欠压</text>
+
+  <rect x="500" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#22c55e"/>
+  <text x="553" y="145" text-anchor="middle" font-size="10" fill="#86efac">复位=1 (正常)</text>
+  <text x="553" y="166" text-anchor="middle" font-size="10" fill="#86efac">0=SPI通信CRC错</text>
+
+  <rect x="608" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#ef4444"/>
+  <text x="661" y="145" text-anchor="middle" font-size="10" fill="#86efac">复位=1 (正常)</text>
+  <text x="661" y="166" text-anchor="middle" font-size="10" fill="#fca5a5">0=寄存器表CRC错</text>
+
+  <rect x="716" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="769" y="145" text-anchor="middle" font-size="10" fill="#86efac">复位=1 (正常)</text>
+  <text x="769" y="166" text-anchor="middle" font-size="10" fill="#94a3b8">0=内部存储故障</text>
+
+  <rect x="824" y="124" width="106" height="58" rx="4" fill="#111827" stroke="#334155"/>
+  <text x="877" y="145" text-anchor="middle" font-size="10" fill="#86efac">复位=1 (正常)</text>
+  <text x="877" y="166" text-anchor="middle" font-size="10" fill="#94a3b8">0=写非法地址</text>
+
+  <rect x="932" y="124" width="106" height="58" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="985" y="145" text-anchor="middle" font-size="10" fill="#93c5fd">复位=0 (未就绪)</text>
+  <text x="985" y="166" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">1=新转换完成!</text>
+
+  <!-- ❌ 当前头文件宏定义 -->
+  <rect x="176" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="229" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x80 ✓</text>
+  <rect x="284" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="337" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x40 ✓</text>
+  <rect x="392" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="445" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x20 ✓</text>
+  <rect x="500" y="192" width="106" height="46" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="553" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#fca5a5">漏掉了!</text>
+  <text x="553" y="229" text-anchor="middle" font-size="10" fill="#fca5a5">未定义 0x10</text>
+  <rect x="608" y="192" width="106" height="46" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="661" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#fca5a5">0x08 误标为</text>
+  <text x="661" y="229" text-anchor="middle" font-size="10" fill="#fca5a5">SPI_CRC!</text>
+  <rect x="716" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="769" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x04 ✓</text>
+  <rect x="824" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="877" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x02 ✓</text>
+  <rect x="932" y="192" width="106" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="985" y="219" text-anchor="middle" font-size="11" fill="#cbd5e1">0x01 ✓</text>
+
+  <!-- ✅ 正确头文件宏 -->
+  <rect x="176" y="250" width="322" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="337" y="278" text-anchor="middle" font-size="11" fill="#94a3b8">RESET=0x80 | AVDD_UV=0x40 | REF_UV=0x20</text>
+  <rect x="500" y="250" width="106" height="46" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="553" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">SPI_CRC</text>
+  <text x="553" y="287" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">= 0x10U</text>
+  <rect x="608" y="250" width="106" height="46" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="661" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">REG_MAP_CRC</text>
+  <text x="661" y="287" text-anchor="middle" font-size="11" font-weight="bold" fill="#86efac">= 0x08U</text>
+  <rect x="716" y="250" width="322" height="46" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="877" y="278" text-anchor="middle" font-size="11" fill="#94a3b8">MEM_FAULT=0x04 | REG_FAULT=0x02 | DRDY=0x01</text>
+
+  <rect x="34" y="314" width="1004" height="82" rx="6" fill="#0f172a" stroke="#3b82f6"/>
+  <text x="50" y="338" font-size="11" fill="#fde68a">• 极性反差必须牢记：Bit7~Bit1 共 7 个故障位全部是“低电平 0 表示出故障、1 表示健康”；唯独 Bit0 (DRDY) 是“1 表示新数据就绪”！</text>
+  <text x="50" y="360" font-size="11" fill="#93c5fd">• 上电锁存清理规则：芯片刚上电/复位后 RESETn(B7) 与 AVDD_UVn(B6) 默认就是 0（所以复位值=0x3E）；初始化完应写 WriteReg(0x02, 0xC0) 清为 1，</text>
+  <text x="50" y="380" font-size="11" fill="#93c5fd">  这样运行中如果 RESETn 突然又变回 0，就能立刻抓到“ADC 芯片中途意外掉电重启过”，马上重跑 Init 恢复配置！</text>
+</svg>

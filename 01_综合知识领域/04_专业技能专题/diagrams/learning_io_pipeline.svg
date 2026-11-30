@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760" role="img" aria-labelledby="title desc">
+<title id="title">初始化、单次事务与有效数据的逻辑功能图</title>
+<desc id="desc">GPIO和ADC、595移位锁存、PCF8563三个学习数据流。原厂功能与历史代码分析，板级连接未确认。不是封装引脚图。</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="none" stroke="#596a7d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#26394f} .title{font-size:28px;font-weight:700}.label{font-size:20px;font-weight:600}.small{font-size:17px}.box{stroke-width:1.6;rx:10}.hardware{fill:#eaf3ff;stroke:#5883bb}.bus{fill:#fff0df;stroke:#c58338}.data{fill:#eaf6ed;stroke:#5a9671}.fault{fill:#fff0f0;stroke:#bc6b6b}.line{stroke:#596a7d;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+<rect width="1160" height="760" fill="#f8fafc"/>
+<text x="40" y="48" class="title">从引脚到有效结果：操作完成的三个层次</text>
+<text x="40" y="80" class="small">逻辑功能图｜依据原厂功能与历史学习代码；实际板卡连接、参数和波形仍需对应工程核对</text>
+<text x="40" y="130" class="label">① GPIO / ADC</text>
+<rect x="40" y="148" width="235" height="90" class="box hardware"/>
+<text x="60" y="179" class="label">外部信号与输入模式</text><text x="60" y="209" class="small">高阻 ≠ 悬空或零漏电</text>
+<path d="M275 193H317" class="line"/>
+<rect x="325" y="148" width="235" height="90" class="box bus"/>
+<text x="345" y="179" class="label">选通道 → 启动 → 等待</text><text x="345" y="209" class="small">等待有界；失败单独退出</text>
+<path d="M560 193H602" class="line"/>
+<rect x="610" y="148" width="235" height="90" class="box data"/>
+<text x="630" y="179" class="label">原始码 → 工程量</text><text x="630" y="209" class="small">单位、时间与有效状态</text>
+<rect x="875" y="148" width="245" height="90" class="box fault"/>
+<text x="895" y="179" class="label">初始化不等于采样成功</text><text x="895" y="209" class="small">不以函数名证明硬件结果</text>
+<text x="40" y="300" class="label">② 595 显示：两段 8 位循环，合计 16 个移位边沿</text>
+<rect x="40" y="318" width="235" height="100" class="box bus"/>
+<text x="60" y="351" class="label">segs → digs</text><text x="60" y="383" class="small">逐位DS，SHCP上升沿</text>
+<path d="M275 368H317" class="line"/>
+<rect x="325" y="318" width="235" height="100" class="box hardware"/>
+<text x="345" y="351" class="label">每片：8 位移位寄存器</text><text x="345" y="383" class="small">所需串行深度依赖级联</text>
+<path d="M560 368H602" class="line"/>
+<rect x="610" y="318" width="235" height="100" class="box data"/>
+<text x="630" y="351" class="label">STCP锁存 → 并行输出</text><text x="630" y="383" class="small">随后由业务推进位扫描</text>
+<rect x="875" y="318" width="245" height="100" class="box fault"/>
+<text x="895" y="351" class="label">芯片数量 / 段位映射</text><text x="895" y="383" class="small">须看实际连接；未由代码定案</text>
+<text x="40" y="480" class="label">③ PCF8563：总线成功、时间有效、后备供电可靠分别判断</text>
+<rect x="40" y="498" width="235" height="100" class="box bus"/>
+<text x="60" y="531" class="label">I²C设备地址契约</text><text x="60" y="563" class="small">7位0x51；线上0xA2/0xA3</text>
+<path d="M275 548H317" class="line"/>
+<rect x="325" y="498" width="235" height="100" class="box hardware"/>
+<text x="345" y="531" class="label">寄存器指针 → 连续读</text><text x="345" y="563" class="small">保持一次时间读取的一致性</text>
+<path d="M560 548H602" class="line"/>
+<rect x="610" y="498" width="235" height="100" class="box data"/>
+<text x="630" y="531" class="label">VL检查 → BCD解析</text><text x="630" y="563" class="small">无效时间不作为有效结果</text>
+<rect x="875" y="498" width="245" height="100" class="box fault"/>
+<text x="895" y="531" class="label">芯片没有独立VBAT</text><text x="895" y="563" class="small">电池选择和隔离需看板级电路</text>
+<path d="M40 650H1120" stroke="#d2dce7"/>
+<text x="40" y="689" class="small">蓝：硬件 / 模式　橙：事务与时序　绿：数值与有效结果　红：不能由片段推定的结论</text>
+<text x="40" y="723" class="small">本图为学习用逻辑功能示意，不是原理图、封装引脚图或实测波形。</text>
+</svg>

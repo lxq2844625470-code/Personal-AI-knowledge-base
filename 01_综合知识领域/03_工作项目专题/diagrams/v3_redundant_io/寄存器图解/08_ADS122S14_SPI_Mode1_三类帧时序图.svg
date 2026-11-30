@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <rect width="1120" height="500" fill="#0f1117"/>
+  <text x="560" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#f8fafc">ADS122S14 SPI Mode 1 时序与三类通信帧协议图解</text>
+  <text x="560" y="48" text-anchor="middle" font-size="11" fill="#94a3b8">手册 P.35-43 §7.5 ｜ 仅支持 Mode 1 (CPOL=0, CPHA=1) ｜ SDI 命令右对齐，SDO 数据左对齐</text>
+
+  <!-- 区块 1：SPI Mode 1 波形 -->
+  <rect x="20" y="64" width="1080" height="122" rx="8" fill="#161b2e" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="38" y="86" font-size="13" font-weight="bold" fill="#93c5fd">一、SPI Mode 1 边沿规则（CPOL=0 空闲低，CPHA=1 第 2 边沿即下降沿采样）</text>
+
+  <text x="42" y="114" font-size="11" fill="#94a3b8">CS (PE9)</text>
+  <polyline points="140,104 175,104 180,120 710,120 715,104 760,104" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="778" y="116" font-size="10" fill="#fde68a">全程保持低电平，严禁字节间拉高 CS！</text>
+
+  <text x="42" y="144" font-size="11" fill="#94a3b8">SCLK (PE11)</text>
+  <polyline points="140,148 210,148 210,128 245,128 245,148 280,148 280,128 315,128 315,148 350,148 350,128 385,128 385,148 420,148 420,128 455,128 455,148 760,148" fill="none" stroke="#60a5fa" stroke-width="2"/>
+  <line x1="210" y1="126" x2="210" y2="174" stroke="#22c55e" stroke-dasharray="3,2"/>
+  <line x1="245" y1="126" x2="245" y2="174" stroke="#ef4444" stroke-dasharray="3,2"/>
+  <text x="210" y="176" text-anchor="middle" font-size="9" fill="#86efac">↑ 更新数据</text>
+  <text x="245" y="176" text-anchor="middle" font-size="9" fill="#fca5a5">↓ 锁存采样</text>
+  <text x="595" y="144" font-size="10" fill="#93c5fd">N32G455 SPI2 = PCLK1(36M)/8 = 4.5MHz (手册上限 16.7MHz)</text>
+  <text x="595" y="164" font-size="10" fill="#cbd5e1">实测验证：读 5 字节耗时 ≈ 9 μs（仅占 7.5ms 转换延迟的 0.12%）</text>
+
+  <!-- 区块 2：写寄存器 + 读寄存器 -->
+  <rect x="20" y="200" width="1080" height="140" rx="8" fill="#161b2e" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="38" y="222" font-size="13" font-weight="bold" fill="#86efac">二、寄存器读写协议：写寄存器 1 帧生效 ｜ 读寄存器分 2 帧（自适应 STATUS_EN=0 / 1）</text>
+
+  <!-- 写寄存器 -->
+  <text x="38" y="254" font-size="11" font-weight="bold" fill="#e2e8f0">1. 写寄存器 WriteReg(0x09, 0x04)：</text>
+  <rect x="290" y="236" width="140" height="28" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="360" y="254" text-anchor="middle" font-size="11" fill="#ffffff">Byte1: 0x80|0x09</text>
+  <rect x="436" y="236" width="120" height="28" rx="4" fill="#052e16" stroke="#22c55e"/>
+  <text x="496" y="254" text-anchor="middle" font-size="11" fill="#86efac">Byte2: 0x04</text>
+  <text x="572" y="254" font-size="10" fill="#94a3b8">CS↑ 瞬间生效（SDI 右对齐，短 2B 帧始终合法）</text>
+
+  <!-- 读寄存器 -->
+  <text x="38" y="294" font-size="11" font-weight="bold" fill="#e2e8f0">2. 读寄存器 (STATUS_EN=0, 2B×2帧)：</text>
+  <rect x="290" y="276" width="200" height="26" rx="4" fill="#172554" stroke="#3b82f6"/>
+  <text x="390" y="293" text-anchor="middle" font-size="10" fill="#bfdbfe">帧1 SDI: [0x40|addr][0x00]</text>
+  <text x="502" y="293" font-size="11" fill="#fbbf24">→ CS↑再↓ →</text>
+  <rect x="578" y="276" width="220" height="26" rx="4" fill="#052e16" stroke="#22c55e"/>
+  <text x="688" y="293" text-anchor="middle" font-size="10" fill="#86efac">帧2 SDO: [rx[0]=RegData][Addr]</text>
+  <text x="812" y="293" font-size="10" fill="#86efac">取 rx[0]</text>
+
+  <text x="38" y="328" font-size="11" font-weight="bold" fill="#fde68a">3. 读寄存器 (STATUS_EN=1, 5B×2帧)：</text>
+  <rect x="290" y="310" width="260" height="26" rx="4" fill="#172554" stroke="#f59e0b"/>
+  <text x="420" y="327" text-anchor="middle" font-size="10" fill="#fde68a">帧1 SDI: [00][00][00][0x40|addr][00]</text>
+  <text x="560" y="327" font-size="11" fill="#fbbf24">→</text>
+  <rect x="578" y="310" width="320" height="26" rx="4" fill="#052e16" stroke="#22c55e"/>
+  <text x="738" y="327" text-anchor="middle" font-size="10" fill="#86efac">帧2 SDO: [ST_MSB][ST_LSB][rx[2]=RegData][Addr][00]</text>
+  <text x="910" y="327" font-size="10" fill="#86efac">取 rx[2]</text>
+
+  <!-- 区块 3：读转换数据 5字节帧 + 补码拼接 -->
+  <rect x="20" y="354" width="1080" height="130" rx="8" fill="#161b2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="38" y="376" font-size="13" font-weight="bold" fill="#d8b4fe">三、读转换数据 ReadFrame()（开启 STATUS_EN=1，单帧 5 字节同时收状态 + 24 位电压）</text>
+
+  <text x="38" y="408" font-size="11" fill="#94a3b8">SDI (主机发)：</text>
+  <rect x="150" y="390" width="120" height="26" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="210" y="407" text-anchor="middle" font-size="11" fill="#cbd5e1">tx[0] = 0x00</text>
+  <rect x="276" y="390" width="120" height="26" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="336" y="407" text-anchor="middle" font-size="11" fill="#cbd5e1">tx[1] = 0x00</text>
+  <rect x="402" y="390" width="120" height="26" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="462" y="407" text-anchor="middle" font-size="11" fill="#cbd5e1">tx[2] = 0x00</text>
+  <rect x="528" y="390" width="120" height="26" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="588" y="407" text-anchor="middle" font-size="11" fill="#cbd5e1">tx[3] = 0x00</text>
+  <rect x="654" y="390" width="120" height="26" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="714" y="407" text-anchor="middle" font-size="11" fill="#cbd5e1">tx[4] = 0x00</text>
+
+  <text x="38" y="446" font-size="11" fill="#86efac">SDO (芯片回)：</text>
+  <rect x="150" y="426" width="120" height="34" rx="3" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="441" text-anchor="middle" font-size="10" font-weight="bold" fill="#93c5fd">rx[0] ST_MSB</text>
+  <text x="210" y="455" text-anchor="middle" font-size="9" fill="#ffffff">bit0 = DRDY</text>
+  <rect x="276" y="426" width="120" height="34" rx="3" fill="#1e293b" stroke="#475569"/>
+  <text x="336" y="441" text-anchor="middle" font-size="10" fill="#94a3b8">rx[1] ST_LSB</text>
+  <text x="336" y="455" text-anchor="middle" font-size="9" fill="#64748b">CONV_COUNT</text>
+  <rect x="402" y="426" width="120" height="34" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="462" y="441" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">rx[2] D[23:16]</text>
+  <text x="462" y="455" text-anchor="middle" font-size="9" fill="#fde68a">bit23=符号位</text>
+  <rect x="528" y="426" width="120" height="34" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="588" y="447" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">rx[3] D[15:8]</text>
+  <rect x="654" y="426" width="120" height="34" rx="3" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="714" y="447" text-anchor="middle" font-size="10" font-weight="bold" fill="#86efac">rx[4] D[7:0]</text>
+
+  <!-- 右侧换算公式框 -->
+  <rect x="790" y="390" width="292" height="72" rx="5" fill="#0f172a" stroke="#a855f7"/>
+  <text x="802" y="410" font-size="10" fill="#e9d5ff">① 若 (v &amp; 0x800000) v |= 0xFF000000;</text>
+  <text x="802" y="430" font-size="10" fill="#86efac">② uV = (int64_t)raw * 2500000 / 8388608;</text>
+  <text x="802" y="450" font-size="10" fill="#fde68a">③ mV = (int64_t)uV * 96 / 10000;</text>
+</svg>

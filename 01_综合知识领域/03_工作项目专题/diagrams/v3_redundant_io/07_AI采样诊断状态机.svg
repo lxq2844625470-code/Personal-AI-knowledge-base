@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+  <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#059669"/></marker>
+  <style>
+    text { font-family: "Noto Sans CJK SC"; fill:#172033; }
+    .title { font-size:30px; font-weight:700; }
+    .sub { font-size:15px; fill:#64748b; }
+    .h { font-size:19px; font-weight:700; }
+    .t { font-size:15px; }
+    .s { font-size:13px; fill:#475569; }
+    .tiny { font-size:11px; fill:#64748b; }
+    .box { stroke:#64748b; stroke-width:1.5; rx:14; }
+    .line { stroke:#334155; stroke-width:2.4; fill:none; marker-end:url(#arrow); }
+    .dashed { stroke:#64748b; stroke-width:2; stroke-dasharray:8 6; fill:none; }
+    .blue { stroke:#2563eb; stroke-width:2.5; fill:none; marker-end:url(#blueArrow); }
+    .green { stroke:#059669; stroke-width:2.5; fill:none; marker-end:url(#greenArrow); }
+  </style>
+</defs>
+<rect x="0" y="0" width="1500" height="980" fill="#f8fafc"/>
+<text x="750.0" y="42" class="title" text-anchor="middle">AI 主采样与诊断采样状态机</text>
+<text x="750.0" y="76" class="sub" text-anchor="middle">两个 ADC 任务分开调度，最终合并为带质量和新鲜度的数据快照</text>
+<rect x="70" y="140" width="250" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="195.0" y="170" class="h" text-anchor="middle">初始化 / 配置</text>
+<text x="195.0" y="198" class="t" text-anchor="middle">ID、MUX、PGA、参考、速率</text><rect x="390" y="140" width="250" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="515.0" y="170" class="h" text-anchor="middle">选择主采样通道</text>
+<text x="515.0" y="198" class="t" text-anchor="middle">ADS122S14 内部 MUX</text><rect x="710" y="140" width="250" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="835.0" y="170" class="h" text-anchor="middle">等待有效转换</text>
+<text x="835.0" y="198" class="t" text-anchor="middle">DRDY / 状态 / 有界超时</text><rect x="1030" y="140" width="250" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1155.0" y="170" class="h" text-anchor="middle">读取并解析</text>
+<text x="1155.0" y="198" class="t" text-anchor="middle">24 位补码 → int32</text><path d="M320 185 L390 185" class="blue"/><path d="M640 185 L710 185" class="blue"/><path d="M960 185 L1030 185" class="blue"/><rect x="1030" y="320" width="250" height="100" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="1155.0" y="350" class="h" text-anchor="middle">换算 / 校准 / 滤波</text>
+<text x="1155.0" y="378" class="t" text-anchor="middle">单位统一、限幅、范围判断</text><path d="M1155 230 L1155 320" class="green"/><rect x="710" y="320" width="250" height="100" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="835.0" y="350" class="h" text-anchor="middle">发布通道快照</text>
+<text x="835.0" y="378" class="t" text-anchor="middle">value / seq / time / quality</text><path d="M1030 370 L960 370" class="green"/><path d="M835 320 L835 230" class="dashed"/><text x="835" y="285" class="tiny" text-anchor="middle">下一通道</text><rect x="70" y="560" width="250" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="195.0" y="590" class="h" text-anchor="middle">选择 A 组</text>
+<text x="195.0" y="618" class="t" text-anchor="middle">TMUX SEL = A</text><rect x="390" y="560" width="250" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="515.0" y="590" class="h" text-anchor="middle">等待模拟建立</text>
+<text x="515.0" y="618" class="t" text-anchor="middle">考虑 RC / 运放 / 隔离</text><rect x="710" y="560" width="250" height="100" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="835.0" y="590" class="h" text-anchor="middle">ADS1115 逐点转换</text>
+<text x="835.0" y="618" class="t" text-anchor="middle">AIN0 → AIN1 → AIN2 → AIN3</text><path d="M320 610 L390 610" class="line"/><path d="M640 610 L710 610" class="line"/><rect x="1030" y="560" width="250" height="100" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1155.0" y="590" class="h" text-anchor="middle">选择 B 组</text>
+<text x="1155.0" y="618" class="t" text-anchor="middle">TMUX SEL = B</text><path d="M960 610 L1030 610" class="line"/><rect x="1030" y="730" width="250" height="100" rx="14" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="1155.0" y="760" class="h" text-anchor="middle">B 组逐点转换</text>
+<text x="1155.0" y="788" class="t" text-anchor="middle">AIN0 → AIN1 → AIN2 → AIN3</text><path d="M1155 660 L1155 730" class="line"/><rect x="710" y="730" width="250" height="100" rx="14" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+<text x="835.0" y="760" class="h" text-anchor="middle">归一化 / 比较</text>
+<text x="835.0" y="788" class="t" text-anchor="middle">同单位、时间窗、容差、确认次数</text><path d="M1030 780 L960 780" class="green"/><rect x="390" y="730" width="250" height="100" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="515.0" y="760" class="h" text-anchor="middle">更新诊断状态</text>
+<text x="515.0" y="788" class="t" text-anchor="middle">DIAG_MISMATCH / DIAG_ERR</text><path d="M710 780 L640 780" class="green"/><rect x="70" y="790" width="250" height="80" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="195.0" y="820" class="h" text-anchor="middle">统一 AI 数据快照</text>
+<text x="195.0" y="848" class="t" text-anchor="middle">主值 + 诊断 + 板级健康</text><path d="M390 780 L320 830" class="blue"/><text x="750" y="930" class="s" text-anchor="middle">异常/超时：保留必要诊断信息，同时标记 STALE / INVALID；不能让旧值继续冒充新鲜有效值。</text></svg>

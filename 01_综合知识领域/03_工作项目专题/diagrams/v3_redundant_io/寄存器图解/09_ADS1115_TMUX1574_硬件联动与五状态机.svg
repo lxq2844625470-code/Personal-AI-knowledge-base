@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 550" font-family="Consolas,'Microsoft YaHei',monospace" font-size="12">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="550" fill="#0f1117"/>
+  <text x="560" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#f8fafc">TMUX1574 + ADS1115 诊断采集链：硬件联动 &amp; 五状态非阻塞扫描机</text>
+  <text x="560" y="48" text-anchor="middle" font-size="11" fill="#94a3b8">两颗芯片驱动层彻底解耦 ｜ App_DiagnosticTask (10ms) 统一编排 A/B 共 8 槽诊断复核</text>
+
+  <!-- 上半部：硬件联动 -->
+  <rect x="20" y="64" width="1080" height="176" rx="8" fill="#161b2e" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="38" y="86" font-size="13" font-weight="bold" fill="#5eead4">一、硬件 8 选 4 → 4 选 1 级联拓扑（平时 /EN=1 高阻断开，避免干扰主采样精度）</text>
+
+  <!-- A/B 诊断节点 -->
+  <rect x="38" y="102" width="176" height="54" rx="5" fill="#1e293b" stroke="#60a5fa"/>
+  <text x="126" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#93c5fd">诊断节点 A 组 (4路)</text>
+  <text x="126" y="144" text-anchor="middle" font-size="10" fill="#cbd5e1">S1A ~ S4A (暂存槽 0~3)</text>
+
+  <rect x="38" y="168" width="176" height="54" rx="5" fill="#1e293b" stroke="#a855f7"/>
+  <text x="126" y="190" text-anchor="middle" font-size="11" font-weight="bold" fill="#d8b4fe">诊断节点 B 组 (4路)</text>
+  <text x="126" y="210" text-anchor="middle" font-size="10" fill="#cbd5e1">S1B ~ S4B (暂存槽 4~7)</text>
+
+  <line x1="214" y1="129" x2="262" y2="148" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="214" y1="195" x2="262" y2="176" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- TMUX1574 -->
+  <rect x="266" y="102" width="212" height="120" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="372" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#fde68a">TMUX1574 (4通道 2:1 SPDT)</text>
+  <text x="372" y="146" text-anchor="middle" font-size="10" fill="#e2e8f0">PE8  = SEL (0选A组 / 1选B组)</text>
+  <text x="372" y="164" text-anchor="middle" font-size="10" fill="#fca5a5">PB12 = /EN (0使能 / 1全部断开)</text>
+  <text x="372" y="184" text-anchor="middle" font-size="10" fill="#fbbf24">tTRAN≤350ns ｜ tON(EN)≤35μs</text>
+  <text x="372" y="204" text-anchor="middle" font-size="10" fill="#94a3b8">+ 外部RC需等待 10ms 建立</text>
+
+  <line x1="478" y1="162" x2="528" y2="162" stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="503" y="152" text-anchor="middle" font-size="9" fill="#86efac">D1~D4</text>
+
+  <!-- ADS1115 -->
+  <rect x="532" y="102" width="256" height="120" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="660" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">TI ADS1115 (16位 ΔΣ 诊断ADC)</text>
+  <text x="660" y="146" text-anchor="middle" font-size="10" fill="#d1fae5">AIN0~AIN3 (4选1 单端对GND)</text>
+  <text x="660" y="164" text-anchor="middle" font-size="10" fill="#d1fae5">PGA=±2.048V (1LSB=62.5μV) ｜ 128SPS</text>
+  <text x="660" y="184" text-anchor="middle" font-size="10" fill="#fde68a">Config低字节=0x83 (禁用比较器)</text>
+  <text x="660" y="204" text-anchor="middle" font-size="10" fill="#94a3b8">7位地址=0x48 (ADDR接法待原理图)</text>
+
+  <line x1="788" y1="162" x2="844" y2="162" stroke="#60a5fa" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="816" y="152" text-anchor="middle" font-size="9" fill="#93c5fd">I2C2</text>
+
+  <!-- N32G455 -->
+  <rect x="848" y="102" width="232" height="120" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="964" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#93c5fd">N32G455 主控接口</text>
+  <text x="964" y="146" text-anchor="middle" font-size="10" fill="#e2e8f0">PB10 = I2C2_SCL (100kHz)</text>
+  <text x="964" y="164" text-anchor="middle" font-size="10" fill="#e2e8f0">PB11 = I2C2_SDA (开漏上拉)</text>
+  <text x="964" y="184" text-anchor="middle" font-size="10" fill="#fde68a">PE8 / PB12 = TMUX GPIO</text>
+  <text x="964" y="204" text-anchor="middle" font-size="10" fill="#94a3b8">无 ALERT/RDY 引脚，靠读 OS 位</text>
+
+  <!-- 下半部：五状态机流程图 -->
+  <rect x="20" y="256" width="1080" height="278" rx="8" fill="#161b2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="38" y="278" font-size="13" font-weight="bold" fill="#d8b4fe">二、App/app.c :: App_DiagnosticTask() 非阻塞五状态机（10ms 周期，串口 "diag" 触发）</text>
+
+  <!-- 5 个状态框一字排开 -->
+  <rect x="36" y="304" width="150" height="74" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="111" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#f8fafc">1. DIAG_IDLE</text>
+  <text x="111" y="346" text-anchor="middle" font-size="10" fill="#cbd5e1">空闲直接返回</text>
+  <text x="111" y="364" text-anchor="middle" font-size="10" fill="#fde68a">等串口输入 "diag"</text>
+
+  <line x1="186" y1="341" x2="220" y2="341" stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="224" y="304" width="174" height="74" rx="6" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="311" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#93c5fd">2. DIAG_SELECT</text>
+  <text x="311" y="346" text-anchor="middle" font-size="10" fill="#e2e8f0">index&lt;4 选A，否则选B</text>
+  <text x="311" y="364" text-anchor="middle" font-size="10" fill="#86efac">TMUX_Enable() 记时</text>
+
+  <line x1="398" y1="341" x2="432" y2="341" stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="436" y="304" width="166" height="74" rx="6" fill="#2a1f0a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="519" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#fde68a">3. DIAG_SETTLE</text>
+  <text x="519" y="346" text-anchor="middle" font-size="10" fill="#fef3c7">非阻塞等 ≥ 10ms</text>
+  <text x="519" y="364" text-anchor="middle" font-size="10" fill="#fbbf24">等待外部 RC 稳定</text>
+
+  <line x1="602" y1="341" x2="636" y2="341" stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="640" y="304" width="184" height="74" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="732" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#86efac">4. DIAG_TRIGGER</text>
+  <text x="732" y="346" text-anchor="middle" font-size="10" fill="#d1fae5">StartConvert(idx % 4)</text>
+  <text x="732" y="364" text-anchor="middle" font-size="10" fill="#a7f3d0">写 Config(OS=1) 记时</text>
+
+  <line x1="824" y1="341" x2="858" y2="341" stroke="#4ade80" stroke-width="2" marker-end="url(#ag)"/>
+
+  <rect x="862" y="304" width="218" height="74" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="971" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#d8b4fe">5. DIAG_READ</text>
+  <text x="971" y="346" text-anchor="middle" font-size="10" fill="#e9d5ff">先查 OS==1，再读 0x00</text>
+  <text x="971" y="364" text-anchor="middle" font-size="10" fill="#fde68a">STALE&lt;100ms 留守重查</text>
+
+  <!-- 循环回跳箭头标注 -->
+  <path d="M 940 378 L 940 412 L 732 412 L 732 382" fill="none" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ag)"/>
+  <text x="836" y="406" text-anchor="middle" font-size="10" fill="#86efac">同组下1路 (idx≠4,8) 直接 TRIGGER</text>
+
+  <path d="M 980 378 L 980 436 L 311 436 L 311 382" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ay)"/>
+  <text x="640" y="430" text-anchor="middle" font-size="10" fill="#fde68a">A组4路采完 (idx==4)：回 SELECT 切 B 组并重新 SETTLE 10ms</text>
+
+  <path d="M 1020 378 L 1020 462 L 111 462 L 111 382" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#ab)"/>
+  <text x="540" y="456" text-anchor="middle" font-size="10" fill="#93c5fd">全部 8 路完成 (idx==8) 或 I2C失败/100ms超时：TMUX_Disable() 断开隔离并回 IDLE</text>
+
+  <!-- 底部 Table 落地说明 -->
+  <rect x="36" y="478" width="1044" height="42" rx="5" fill="#0f172a" stroke="#334155"/>
+  <text x="52" y="503" font-size="11" fill="#d1d5db">数据落点：Table_UpdateDiagChannel(s_diag_index, raw, voltage_uv) → g_ai_snapshot.diag_channel[0..7]（物理通道映射待原理图逐点核对）</text>
+</svg>

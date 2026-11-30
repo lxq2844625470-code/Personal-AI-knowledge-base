@@ -1,0 +1,9 @@
+{
+  "showRibbon": false,
+  "cssTheme": "Border",
+  "accentColor": "#0761ab",
+  "baseFontSize": 18,
+  "enabledCssSnippets": [
+    "knowledge-reading-headings"
+  ]
+}

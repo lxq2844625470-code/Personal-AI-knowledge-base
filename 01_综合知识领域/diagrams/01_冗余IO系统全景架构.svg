@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#335c81"/></marker><style>text{font-family:"Microsoft YaHei",sans-serif;fill:#172b4d}.box{fill:#eef6ff;stroke:#335c81;stroke-width:2;rx:14}.pending{fill:#fff7e6;stroke:#b7791f;stroke-width:2;rx:14}.line{stroke:#335c81;stroke-width:3;fill:none;marker-end:url(#arrow)}.small{font-size:18px}.title{font-size:30px;font-weight:700}.tag{font-size:16px;fill:#8a5a00}</style></defs>
+<rect width="1400" height="860" fill="#fbfdff"/>
+<text x="60" y="60" class="title">冗余 IO / AI 主备板 / N32G455 系统架构（样板）</text>
+<text x="60" y="92" class="small">蓝色：资料支持的层次；黄色：需要原理图、协议或实测确认的关系</text>
+<rect x="70" y="160" width="230" height="120" class="box"/><text x="185" y="205" text-anchor="middle" class="title" font-size="24">现场输入</text><text x="185" y="240" text-anchor="middle" class="small">电压/电流、诊断节点</text>
+<rect x="390" y="120" width="300" height="210" class="box"/><text x="540" y="160" text-anchor="middle" class="title" font-size="24">AI 主板 / 备板</text><text x="420" y="205" class="small">N32G455VEL7</text><text x="420" y="235" class="small">ADS122S14 主采集</text><text x="420" y="265" class="small">ADS1115 + TMUX1574 诊断</text><text x="420" y="295" class="small">LM75 / 24V / LED / 看门狗</text>
+<rect x="790" y="150" width="260" height="150" class="box"/><text x="920" y="195" text-anchor="middle" class="title" font-size="24">FCE1322</text><text x="920" y="230" text-anchor="middle" class="small">EtherCAT ESC</text><text x="920" y="265" text-anchor="middle" class="small">SPI PDI + Process RAM</text>
+<rect x="1160" y="150" width="170" height="150" class="pending"/><text x="1245" y="195" text-anchor="middle" class="title" font-size="22">外部链路</text><text x="1245" y="230" text-anchor="middle" class="small">双 TX/RX</text><text x="1245" y="260" text-anchor="middle" class="tag">拓扑待确认</text>
+<path d="M300 220 L390 220" class="line"/><path d="M690 220 L790 220" class="line"/><path d="M1050 220 L1160 220" class="line"/>
+<text x="735" y="205" class="small" text-anchor="middle">SPI PDI</text><text x="1105" y="205" class="small" text-anchor="middle">差分物理链路</text>
+<rect x="390" y="420" width="300" height="180" class="box"/><text x="540" y="460" text-anchor="middle" class="title" font-size="24">主备同步层</text><text x="420" y="500" class="small">心跳 / 健康 / 序号</text><text x="420" y="530" class="small">接管 / 回切 / 防双主</text><text x="420" y="560" class="tag">协议与阈值待确认</text>
+<rect x="790" y="420" width="260" height="180" class="box"/><text x="920" y="460" text-anchor="middle" class="title" font-size="24">业务快照</text><text x="820" y="500" class="small">8 路值、质量位、年龄</text><text x="820" y="530" class="small">诊断值、板级健康</text><text x="820" y="560" class="small">PDO / RS485 适配</text>
+<path d="M540 330 L540 420" class="line"/><path d="M690 510 L790 510" class="line"/>
+<text x="550" y="380" class="small">Working Table</text><text x="735" y="490" class="small" text-anchor="middle">原子/版本化提交</text>
+<rect x="1160" y="420" width="170" height="180" class="pending"/><text x="1245" y="460" text-anchor="middle" class="title" font-size="22">主站 / PLC</text><text x="1245" y="500" text-anchor="middle" class="small">PDO / SDO</text><text x="1245" y="540" text-anchor="middle" class="tag">ESI/对象字典</text><path d="M1050 510 L1160 510" class="line"/>
+<text x="70" y="760" class="small">[D][M][S] 支持模块层次；[?] 关系仍需原理图、BOM、协议和实测闭环。</text>
+</svg>
